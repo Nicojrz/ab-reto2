@@ -1,0 +1,60 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\definecolor{guindaIPN}{RGB}{108,29,69}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    
+    % Encabezado con logos
+    \begin{minipage}[c]{0.22\textwidth}
+        \centering
+        \includegraphics[width=2.6cm]{logo_ipn.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.52\textwidth}
+        \centering
+        {\Large \textbf{\color{guindaIPN} Instituto Politécnico Nacional}}\\[0.3em]
+        {\large \textbf{Escuela Superior de Cómputo}}\\[0.2em]
+        {\normalsize ESCOM}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.22\textwidth}
+        \centering
+        \includegraphics[width=2.6cm]{logo_escom.png}
+    \end{minipage}
+
+    \vspace{2.2cm}
+
+    % Título y asignatura
+    {\small \textbf{UNIDAD DE APRENDIZAJE}}\\[0.3em]
+    {\large Nombre de la Materia}\\[1.2cm]
+
+    \rule{\textwidth}{1.2pt}\\[0.5cm]
+    {\huge \textbf{Título del Documento o Práctica}}\\[0.4cm]
+    {\large Subtítulo o Número de Práctica}\\[0.3cm]
+    \rule{\textwidth}{1.2pt}
+
+    \vfill
+
+    % Datos de alumnos, profesor y grupo
+    \begin{flushleft}
+        \textbf{Alumnos:} Nombre Apellido 1, Nombre Apellido 2\\[0.3em]
+        \textbf{Profesor(a):} Nombre del Profesor(a)\\[0.3em]
+        \textbf{Grupo:} 3CM1 \quad|\quad \textbf{Carrera:} Ingeniería en Sistemas Computacionales
+    \end{flushleft}
+
+    \vspace{1.2cm}
+
+    % Fecha y lugar
+    {\normalsize Ciudad de México, \today}
+
+\end{titlepage}
+
+\end{document}
