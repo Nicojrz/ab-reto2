@@ -16,13 +16,16 @@ from resultados import (
     guardarHistorial,
 )
 
-# Parámetros del algoritmo (ver AGENTS.md, sección 3.1)
+# Parámetros del algoritmo (ver AGENTS.md, sección 3.1).
+# El ancho de banda es una fracción del rango de cada variable que decrece
+# de bwInicial a bwFinal a lo largo de las generaciones.
 PARAMETROS = {
     "hms": 20,
-    "hmcr": 0.9,
-    "par": 0.3,
-    "bwFraccion": 0.01,
-    "maxIter": 5000,
+    "hmcr": 0.8,
+    "par": 0.85,
+    "bwInicial": 0.2,
+    "bwFinal": 0.001,
+    "maxIter": 20000,
 }
 VALORES_PF = [0.2, 0.45, 0.8]
 NUM_CORRIDAS = 30

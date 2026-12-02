@@ -90,10 +90,10 @@ Minimizar el costo de fabricación de una viga soldada de acero 1010 que soporta
 | Parámetro | Valor | Justificación |
 |---|---|---|
 | HMS (tamaño de la memoria armónica) | 20 | Diversidad suficiente sin que el ranking sea costoso. |
-| HMCR (tasa de consideración de memoria) | 0.9 | Aprovecha la memoria; el rango usual recomendado es 0.7–0.95. |
-| PAR (tasa de ajuste de tono) | 0.3 | Ajuste local frecuente sin perder exploración; el rango usual es 0.1–0.5. |
-| bw (ancho de banda) | 1 % del rango de cada variable | Ajustes locales pequeños y proporcionales a la escala de cada variable. |
-| Generaciones (maxIter) | 5000 | Compromiso entre convergencia y tiempo de cómputo para 180 corridas. |
+| HMCR (tasa de consideración de memoria) | 0.8 | Con 0.9 la memoria perdía diversidad; 0.8 da más selección aleatoria sin dejar de aprovechar la memoria. |
+| PAR (tasa de ajuste de tono) | 0.85 | Con 0.3 la búsqueda se estancaba en la frontera factible; un ajuste de tono frecuente mueve varias variables a la vez. |
+| bw (ancho de banda) | Decrece exponencialmente de `bwInicial` = 20 % a `bwFinal` = 0.1 % del rango de cada variable | Saltos amplios al inicio y refinamiento al final (Mahdavi et al., 2007). |
+| Generaciones (maxIter) | 20000 | Con 5000 las corridas no terminaban de refinar; 180 corridas toman cerca de 1.5 minutos. |
 | Pf | 0.2, 0.45, 0.8 | Valores requeridos por el reto. |
 
 Estos valores van en un diccionario `parametros` definido en `main.py` y se pasan a las funciones; no deben quedar escritos como números sueltos dentro del algoritmo.
@@ -115,7 +115,7 @@ Crear HMS soluciones con valores aleatorios uniformes dentro de los límites de 
 ### 3.4 Improvisación (generación de una nueva armonía)
 
 Para cada variable `j`:
-1. Con probabilidad **HMCR**, tomar el valor de `j` de una armonía elegida al azar de la memoria. Después, con probabilidad **PAR**, sumarle `bw_j · (2u − 1)`, donde `bw_j = 0.01 · (limSup_j − limInf_j)`.
+1. Con probabilidad **HMCR**, tomar el valor de `j` de una armonía elegida al azar de la memoria. Después, con probabilidad **PAR**, sumarle `bw_j · (2u − 1)`, donde `bw_j = bwInicial · (bwFinal / bwInicial)^(g / maxIter) · (limSup_j − limInf_j)` y `g` es la generación actual.
 2. Con probabilidad `1 − HMCR`, generar un valor aleatorio dentro de los límites.
 3. Recortar el valor a `[limInf_j, limSup_j]`.
 

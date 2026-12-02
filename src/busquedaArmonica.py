@@ -36,26 +36,47 @@ def crearArmonia(problema, rng):
     return evaluarSolucion(problema, x)
 
 
-def generarArmonia(problema, hm, parametros, rng):
+def calcularAnchoBanda(generacion, parametros):
+    """Calcula la fracción del rango que se usa como ancho de banda en una generación.
+
+    El ancho de banda decrece de forma exponencial, desde bwInicial en la generación 0
+    hasta bwFinal en la generación maxIter, como en la búsqueda armónica mejorada de
+    Mahdavi et al. (2007): al inicio permite saltos grandes y al final ajustes finos.
+
+    Parámetros:
+    - generacion: número de la generación actual (0 a maxIter).
+    - parametros: diccionario con "bwInicial", "bwFinal" y "maxIter".
+
+    Retorna: fracción del rango de cada variable, como float.
+    """
+    bwInicial = parametros["bwInicial"]
+    bwFinal = parametros["bwFinal"]
+    avance = generacion / parametros["maxIter"]
+    return bwInicial * (bwFinal / bwInicial) ** avance
+
+
+def generarArmonia(problema, hm, parametros, generacion, rng):
     """Improvisa una nueva armonía a partir de la memoria armónica.
 
     Para cada variable j:
     - con probabilidad HMCR toma el valor de una armonía aleatoria de la memoria;
-      luego, con probabilidad PAR, le suma bw_j * (2u - 1), con bw_j = bwFraccion * rango_j;
+      luego, con probabilidad PAR, le suma bw_j * (2u - 1), con
+      bw_j = calcularAnchoBanda(generacion) * rango_j;
     - en otro caso, genera un valor aleatorio dentro de los límites.
     El valor final se recorta a [limInf_j, limSup_j].
 
     Parámetros:
     - problema: diccionario de problemas.py.
     - hm: lista de soluciones evaluadas (memoria armónica).
-    - parametros: diccionario con "hmcr", "par" y "bwFraccion".
+    - parametros: diccionario con "hmcr", "par", "bwInicial", "bwFinal" y "maxIter".
+    - generacion: número de la generación actual; define el ancho de banda.
     - rng: instancia de random.Random.
 
     Retorna: solución evaluada (diccionario de evaluarSolucion).
     """
     hmcr = parametros["hmcr"]
     par = parametros["par"]
-    bwFraccion = parametros["bwFraccion"]
+    bwFraccion = calcularAnchoBanda(generacion, parametros)
     x = []
     for j, (lo, hi) in enumerate(zip(problema["limInf"], problema["limSup"])):
         if rng.random() < hmcr:
@@ -97,7 +118,7 @@ def ejecutarBusquedaArmonica(problema, pf, semilla, parametros):
     - problema: diccionario de problemas.py.
     - pf: probabilidad del ranking estocástico (0.2, 0.45 o 0.8 en el experimento).
     - semilla: entero para random.Random; hace la corrida reproducible.
-    - parametros: diccionario con "hms", "hmcr", "par", "bwFraccion" y "maxIter".
+    - parametros: diccionario con "hms", "hmcr", "par", "bwInicial", "bwFinal" y "maxIter".
 
     Retorna: diccionario con
     - "historial": lista de diccionarios con "generacion", "f", "factible" y "porcentajeFactibles" (0 a 100);
@@ -112,7 +133,7 @@ def ejecutarBusquedaArmonica(problema, pf, semilla, parametros):
 
     historial = []
     for generacion in range(1, parametros["maxIter"] + 1):
-        nueva = generarArmonia(problema, hm, parametros, rng)
+        nueva = generarArmonia(problema, hm, parametros, generacion, rng)
         hm.append(nueva)
         hm = rankingEstocastico(hm, pf, rng)
         hm.pop()  # se descarta la peor armonía según el ranking

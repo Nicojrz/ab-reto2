@@ -6,6 +6,6 @@
 \contentsline {subsection}{\numberline {2.1.2}Diseño de una viga soldada}{3}{subsection.2.1.2}%
 \contentsline {section}{\numberline {2.2}Búsqueda armónica con ranking estocástico}{4}{section.2.2}%
 \contentsline {section}{\numberline {2.3}Configuración y resultados experimentales}{5}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Análisis de resultados}{7}{section.2.4}%
+\contentsline {section}{\numberline {2.4}Análisis de resultados}{8}{section.2.4}%
 \contentsline {chapter}{\numberline {3}Conclusiones}{11}{chapter.3}%
 \contentsline {chapter}{Referencias}{11}{chapter.3}%
