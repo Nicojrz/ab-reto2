@@ -3,7 +3,7 @@
 
 El algoritmo se implementó en Python 3.11 sin bibliotecas externas, salvo matplotlib para las gráficas. Los parámetros se fijaron con los valores de la tabla \ref{tab:parametros}. Se eligió una memoria pequeña para que el ranking, cuyo costo crece con el cuadrado del tamaño de la memoria, no encareciera cada generación. Los valores de HMCR y PAR se tomaron dentro de los rangos recomendados en la literatura, y el ancho de banda se definió como una fracción del rango de cada variable para que el ajuste de tono fuera proporcional a su escala, que en ambos problemas difiere de forma considerable entre variables.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{Parámetros de la búsqueda armónica utilizados en todos los experimentos.}
 \label{tab:parametros}
@@ -21,42 +21,66 @@ Probabilidad del ranking ($P_f$) & 0.2, 0.45 y 0.8 \\
 \end{tabular}
 \end{table}
 
-Para cada problema y cada valor de $P_f$ se realizaron 30 corridas independientes, con semillas del 1 al 30, lo que permitió reproducir cada corrida de forma exacta. En cada combinación se calcularon el promedio y la desviación estándar del valor objetivo de la mejor solución factible final, el número de corridas que terminaron sin soluciones factibles y el número promedio de armonías factibles en la última generación. Además, se identificó la corrida mediana, que se obtuvo al ordenar las 30 corridas por el valor de su mejor solución factible, contando como infinito a las que no tuvieron ninguna, y tomar la que quedó en la posición 15. Esta corrida se usó para las gráficas porque representa un comportamiento típico, a diferencia de la mejor o la peor corrida.
+Para cada problema y cada valor de $P_f$ se realizaron 30 corridas independientes, con semillas del 1 al 30, lo que permitió reproducir cada corrida de forma exacta. En cada combinación se calcularon el promedio y la desviación estándar del valor objetivo de la mejor solución factible final, el número de corridas que terminaron sin soluciones factibles y el número promedio de armonías factibles en la última generación. Además, se identificó la corrida mediana, que se obtuvo al ordenar las 30 corridas por el valor de su mejor solución factible, contando como infinito a las que no tuvieron ninguna, y tomar la de índice 15 al contar desde cero, es decir, la que ocupa la posición 16. Esta corrida se usó para las gráficas y para el análisis de factibilidad porque representa un comportamiento típico, a diferencia de la mejor o la peor corrida.
 
 La tabla \ref{tab:resultados} concentra los resultados. Con $P_f = 0.8$ ninguna de las 30 corridas terminó con soluciones factibles en ninguno de los dos problemas, por lo que no fue posible calcular sus estadísticas de valor objetivo.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{Resultados de las 30 corridas por combinación de problema y $P_f$, calculados sobre la mejor solución factible final de cada corrida.}
 \label{tab:resultados}
-\small
-\begin{tabular}{llccccc}
+\begin{tabular}{llcccc}
 \hline
-Problema & $P_f$ & Promedio & Desv. estándar & Mejor & Sin factibles & Factibles finales \\
+Problema & $P_f$ & Promedio & Desv. estándar & Sin factibles & Factibles finales \\
 \hline
-Resorte & 0.2  & 0.016176 & 0.001395 & 0.013697 & 0  & 19.97 \\
-Resorte & 0.45 & 0.016477 & 0.001445 & 0.013502 & 0  & 18.57 \\
-Resorte & 0.8  & \multicolumn{3}{c}{sin soluciones factibles} & 30 & 0.00 \\
+Resorte & 0.2  & 0.016176 & 0.001395 & 0  & 19.97 \\
+Resorte & 0.45 & 0.016477 & 0.001445 & 0  & 18.57 \\
+Resorte & 0.8  & \multicolumn{2}{c}{sin soluciones factibles} & 30 & 0.00 \\
 \hline
-Viga & 0.2  & 2.7627 & 0.4648 & 1.7624 & 0  & 19.93 \\
-Viga & 0.45 & 2.6383 & 0.4830 & 1.7570 & 0  & 18.17 \\
-Viga & 0.8  & \multicolumn{3}{c}{sin soluciones factibles} & 30 & 0.00 \\
+Viga & 0.2  & 2.7627 & 0.4648 & 0  & 19.93 \\
+Viga & 0.45 & 2.6383 & 0.4830 & 0  & 18.17 \\
+Viga & 0.8  & \multicolumn{2}{c}{sin soluciones factibles} & 30 & 0.00 \\
 \hline
 \end{tabular}
 \end{table}
 
-La figura \ref{fig:convergencia} muestra la convergencia de las corridas medianas. Cada punto representa el valor objetivo de la primera armonía del orden en cada generación, y las marcas en forma de X señalan las generaciones en las que esa armonía fue infactible. El último panel de cada problema reúne las tres curvas para compararlas en la misma escala.
+Debido a que el promedio y la desviación estándar no describen por completo la forma en que se reparten los resultados, la tabla \ref{tab:distribucion} complementa la información anterior con la mejor y la peor corrida, la mediana y los cuartiles primero y tercero de cada combinación. Los cuartiles corresponden a las posiciones 8 y 23 de las 30 corridas ordenadas, y la mediana a la posición 16, que es la corrida empleada en las gráficas. En ella se omitieron las combinaciones con $P_f = 0.8$, ya que no tuvieron soluciones factibles.
 
-\begin{figure}[p]
+\begin{table}[htbp]
+\centering
+\caption{Distribución del valor objetivo de la mejor solución factible final en las 30 corridas.}
+\label{tab:distribucion}
+\begin{tabular}{llccccc}
+\hline
+Problema & $P_f$ & Mejor & Primer cuartil & Mediana & Tercer cuartil & Peor \\
+\hline
+Resorte & 0.2  & 0.013697 & 0.015076 & 0.016275 & 0.017778 & 0.018156 \\
+Resorte & 0.45 & 0.013502 & 0.015192 & 0.016792 & 0.017828 & 0.018203 \\
+\hline
+Viga & 0.2  & 1.7624 & 2.3173 & 2.8187 & 3.1743 & 3.6212 \\
+Viga & 0.45 & 1.7570 & 2.3442 & 2.5954 & 2.9219 & 3.8445 \\
+\hline
+\end{tabular}
+\end{table}
+
+Por último, las figuras \ref{fig:resorte} y \ref{fig:viga} muestran la convergencia de las corridas medianas de cada problema, que correspondieron a las semillas 12, 27 y 16 en el resorte y 3, 26 y 16 en la viga, para $P_f$ igual a 0.2, 0.45 y 0.8, respectivamente. Cada punto representa el valor objetivo de la primera armonía del orden en cada generación, y las marcas en forma de X señalan las generaciones en las que esa armonía fue infactible. El último panel de cada figura reúne las tres curvas para compararlas en la misma escala.
+
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.49\textwidth]{convergencia_resorte_pf0.2.png}
-\includegraphics[width=0.49\textwidth]{convergencia_resorte_pf0.45.png}\\
+\includegraphics[width=0.49\textwidth]{convergencia_resorte_pf0.45.png}\\[0.4em]
 \includegraphics[width=0.49\textwidth]{convergencia_resorte_pf0.8.png}
-\includegraphics[width=0.49\textwidth]{comparacion_resorte.png}\\
+\includegraphics[width=0.49\textwidth]{comparacion_resorte.png}
+\caption{Convergencia de las corridas medianas en el problema del resorte con $P_f$ igual a 0.2, 0.45 y 0.8, y comparación de las tres curvas en el último panel.}
+\label{fig:resorte}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
 \includegraphics[width=0.49\textwidth]{convergencia_viga_pf0.2.png}
-\includegraphics[width=0.49\textwidth]{convergencia_viga_pf0.45.png}\\
+\includegraphics[width=0.49\textwidth]{convergencia_viga_pf0.45.png}\\[0.4em]
 \includegraphics[width=0.49\textwidth]{convergencia_viga_pf0.8.png}
 \includegraphics[width=0.49\textwidth]{comparacion_viga.png}
-\caption{Convergencia de las corridas medianas. Los cuatro paneles superiores corresponden al resorte y los cuatro inferiores a la viga soldada; en cada problema se muestran $P_f$ igual a 0.2, 0.45 y 0.8, y la comparación de las tres curvas.}
-\label{fig:convergencia}
+\caption{Convergencia de las corridas medianas en el problema de la viga soldada con $P_f$ igual a 0.2, 0.45 y 0.8, y comparación de las tres curvas en el último panel.}
+\label{fig:viga}
 \end{figure}

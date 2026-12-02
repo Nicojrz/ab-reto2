@@ -16,7 +16,9 @@ g_2 &= \frac{4x_2^2 - x_1 x_2}{12566\,(x_2 x_1^3 - x_1^4)} + \frac{1}{5108\, x_1
 g_4 &= \frac{x_1 + x_2}{1.5} - 1.
 \end{aligned}
 \end{equation}
-El mejor valor conocido para este problema es $f \approx 0.012665$, que se alcanza en $\mathbf{x} \approx (0.05169, 0.35673, 11.2871)$.
+La restricción $g_1$ impone una deflexión mínima del resorte bajo carga, $g_2$ limita el esfuerzo cortante en el alambre, $g_3$ establece una frecuencia de oscilación mínima para evitar resonancia y $g_4$ restringe el diámetro exterior del resorte. El peso crece con el diámetro del alambre al cuadrado, por lo que el objetivo empuja a reducir $x_1$, mientras que $g_1$ y $g_2$ impiden que el alambre sea demasiado delgado. Como consecuencia, el óptimo se encuentra en la frontera de la región factible, con $g_1$ y $g_2$ activas.
+
+El mejor valor conocido para este problema es $f \approx 0.012665$, que se alcanza en $\mathbf{x} \approx (0.05169, 0.35673, 11.2871)$. Este punto tiene un valor objetivo muy pequeño en comparación con el resto del espacio de búsqueda, ya que una solución aleatoria dentro de los límites suele pesar cientos de veces más.
 
 \subsection{Diseño de una viga soldada}
 
@@ -35,7 +37,7 @@ g_7 = P - P_c(\mathbf{x}).
 \end{aligned}
 \end{equation}
 
-Las cantidades físicas que aparecen en las restricciones dependen de varias magnitudes auxiliares, que se definen en la ecuación \eqref{eq:vigaAux}. El esfuerzo cortante $\tau$ combina un término directo $\tau'$ y uno torsional $\tau''$, mientras que $\sigma$, $\delta$ y $P_c$ representan el esfuerzo de flexión, la deflexión en el extremo y la carga crítica de pandeo.
+Cada restricción representa un modo de falla o una condición de fabricación. Las restricciones $g_1$ y $g_2$ limitan el esfuerzo cortante en la soldadura y el esfuerzo de flexión en la barra, $g_3$ exige que la soldadura no sea más gruesa que la barra, $g_4$ acota el costo de los materiales, $g_5$ fija una altura mínima de soldadura, $g_6$ limita la deflexión del extremo y $g_7$ evita que la barra falle por pandeo. Las cantidades físicas que aparecen en las restricciones dependen de varias magnitudes auxiliares, que se definen en la ecuación \eqref{eq:vigaAux}. El esfuerzo cortante $\tau$ combina un término directo $\tau'$ y uno torsional $\tau''$, mientras que $\sigma$, $\delta$ y $P_c$ representan el esfuerzo de flexión, la deflexión en el extremo y la carga crítica de pandeo.
 \begin{equation}
 \label{eq:vigaAux}
 \begin{gathered}
@@ -52,4 +54,4 @@ J &= 2\sqrt{2}\, x_1 x_2 \left[\frac{x_2^2}{12} + \left(\frac{x_1 + x_3}{2}\righ
 P_c = \frac{4.013\, E \sqrt{x_3^2 x_4^6 / 36}}{L^2}\left(1 - \frac{x_3}{2L}\sqrt{\frac{E}{4G}}\right).
 \end{gathered}
 \end{equation}
-El mejor valor conocido es $f \approx 1.7249$ en $\mathbf{x} \approx (0.2057, 3.4705, 9.0366, 0.2057)$. Antes de los experimentos se evaluaron los dos vectores óptimos en la implementación, y se obtuvieron $f = 0.012664$ y $f = 1.7246$, valores que difieren de los reportados en menos de 0.03\,\%. Las restricciones activas quedaron prácticamente en cero, con residuos positivos muy pequeños frente a su escala, como 2 psi en $g_1$ y 4.5 psi en $g_2$ de la viga, atribuibles al redondeo de los vectores publicados. Esta prueba permitió descartar errores en las fórmulas.
+El mejor valor conocido es $f \approx 1.7249$ en $\mathbf{x} \approx (0.2057, 3.4705, 9.0366, 0.2057)$. Antes de los experimentos se evaluaron los dos vectores óptimos en la implementación, y se obtuvieron $f = 0.012664$ y $f = 1.7246$, valores que difieren de los reportados en menos de 0.03\,\%. Las restricciones activas quedaron prácticamente en cero, con residuos positivos muy pequeños frente a su escala, como 2 psi en $g_1$ y 4.5 psi en $g_2$ de la viga, atribuibles al redondeo de los vectores publicados. Esta prueba permitió descartar errores en las fórmulas. Además, se observó que en ambos óptimos varias restricciones son activas al mismo tiempo, lo que implica que el algoritmo debe aproximarse a la frontera de la región factible para encontrarlos, y no basta con mantenerse en su interior.

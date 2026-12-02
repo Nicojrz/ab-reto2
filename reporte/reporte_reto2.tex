@@ -7,6 +7,15 @@
 \usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
 \usepackage{graphicx}
 \usepackage{amsmath}
+% Parámetros de colocación de flotantes: permiten figuras grandes junto al texto
+% y alinean arriba las páginas que solo contienen flotantes.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
 \graphicspath{{./figs/}{./}{../resultados/}}
 \usepackage{tikz}
 \usepackage{xcolor}
