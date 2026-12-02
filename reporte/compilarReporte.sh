@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compila portada.tex con latexmk y mueve los archivos generados a la carpeta output/.
+# Compila reporte_reto2.tex con latexmk y mueve los archivos generados a la carpeta output/.
 # Parámetros: ninguno. Retorna código 0 si la compilación y el movimiento terminan bien.
 set -euo pipefail
 
@@ -9,7 +9,7 @@ export PATH="/Library/TeX/texbin:${PATH}"
 # Ubica la carpeta del script para que las rutas relativas funcionen desde cualquier lugar.
 cd "$(dirname "$0")"
 
-archivoFuente="portada.tex"
+archivoFuente="reporte_reto2.tex"
 nombreBase="${archivoFuente%.tex}"
 carpetaSalida="output"
 
