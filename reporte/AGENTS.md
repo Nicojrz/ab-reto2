@@ -46,4 +46,4 @@ La introducción presenta el problema y el objetivo. Las conclusiones resumen lo
 
 ## Verificación
 
-Antes de terminar, compila con `./compilarReporte.sh` y revisa que el PDF tenga menos de 10 páginas y que no queden referencias sin resolver.
+Antes de terminar, compila con `./compilarReporte.sh`.

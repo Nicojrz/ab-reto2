@@ -2,47 +2,45 @@ This is BibTeX, Version 0.99e (TeX Live 2026)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: reporte_reto2.aux
 The style file: plain.bst
-I found no \citation commands---while reading file reporte_reto2.aux
 Database file #1: referencias.bib
-You've used 0 entries,
+You've used 5 entries,
             2118 wiz_defined-function locations,
-            497 strings with 4010 characters,
-and the built_in function-call counts, 18 in all, are:
-= -- 0
-> -- 0
+            529 strings with 4795 characters,
+and the built_in function-call counts, 1632 in all, are:
+= -- 166
+> -- 69
 < -- 0
-+ -- 0
-- -- 0
-* -- 2
-:= -- 7
-add.period$ -- 0
-call.type$ -- 0
-change.case$ -- 0
++ -- 29
+- -- 22
+* -- 121
+:= -- 278
+add.period$ -- 16
+call.type$ -- 5
+change.case$ -- 25
 chr.to.int$ -- 0
-cite$ -- 0
-duplicate$ -- 0
-empty$ -- 1
-format.name$ -- 0
-if$ -- 1
+cite$ -- 5
+duplicate$ -- 51
+empty$ -- 131
+format.name$ -- 22
+if$ -- 331
 int.to.chr$ -- 0
-int.to.str$ -- 0
-missing$ -- 0
-newline$ -- 3
-num.names$ -- 0
-pop$ -- 0
+int.to.str$ -- 5
+missing$ -- 4
+newline$ -- 29
+num.names$ -- 10
+pop$ -- 21
 preamble$ -- 1
-purify$ -- 0
+purify$ -- 20
 quote$ -- 0
-skip$ -- 1
+skip$ -- 37
 stack$ -- 0
-substring$ -- 0
-swap$ -- 0
+substring$ -- 127
+swap$ -- 5
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 0
+type$ -- 20
 warning$ -- 0
-while$ -- 0
-width$ -- 0
-write$ -- 2
-(There was 1 error message)
+while$ -- 18
+width$ -- 6
+write$ -- 58

@@ -1,3 +1,32 @@
-\begin{thebibliography}{}
+\begin{thebibliography}{1}
+
+\bibitem{coello2000}
+Carlos~A. Coello~Coello.
+\newblock Use of a self-adaptive penalty approach for engineering optimization
+  problems.
+\newblock {\em Computers in Industry}, 41(2):113--127, 2000.
+
+\bibitem{geem2001}
+Zong~Woo Geem, Joong~Hoon Kim, and G.~V. Loganathan.
+\newblock A new heuristic optimization algorithm: Harmony search.
+\newblock {\em Simulation}, 76(2):60--68, 2001.
+
+\bibitem{mahdavi2007}
+M.~Mahdavi, M.~Fesanghary, and E.~Damangir.
+\newblock An improved harmony search algorithm for solving optimization
+  problems.
+\newblock {\em Applied Mathematics and Computation}, 188(2):1567--1579, 2007.
+
+\bibitem{neorl2021}
+Majdi~I. Radaideh et~al.
+\newblock {NEORL}: Neuroevolution optimization with reinforcement learning.
+\newblock \url{https://neorl.readthedocs.io}, 2021.
+\newblock arXiv:2112.07057.
+
+\bibitem{runarsson2000}
+Thomas~Philip Runarsson and Xin Yao.
+\newblock Stochastic ranking for constrained evolutionary optimization.
+\newblock {\em IEEE Transactions on Evolutionary Computation}, 4(3):284--294,
+  2000.
 
 \end{thebibliography}
