@@ -1,59 +1,88 @@
-\documentclass[12pt,letterpaper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[spanish,es-tabla]{babel}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{graphicx}
-\usepackage{xcolor}
+\documentclass[letterpaper,12pt,oneside]{book}
+% Diseño de portada basado en la plantilla CECyT 9-IPN (Overleaf), con datos de ESCOM.
 
-\definecolor{guindaIPN}{RGB}{108,29,69}
+\usepackage[top=1in, left=0.9in, right=1.25in, bottom=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
+\usepackage{graphicx}
+\graphicspath{{./figs/}{./}}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\urlstyle{same}
+\hypersetup{
+   colorlinks=true,
+   urlcolor=cyan,
+   linkcolor=black,
+   citecolor=black,
+   filecolor=magenta,
+   pdftitle={Reporte del reto 2: Búsqueda Armónica con manejo de restricciones por jerarquías estocásticas},
+   pdfpagemode=FullScreen,
+}
 
 \begin{document}
 
 \begin{titlepage}
     \centering
-    
-    % Encabezado con logos
-    \begin{minipage}[c]{0.22\textwidth}
+
+    % Barras verticales dobles a la izquierda del contenido (posición absoluta en la página)
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=1.6pt] ([xshift=3.5cm,yshift=-8.2cm]current page.north west) -- ([xshift=3.5cm,yshift=-21.8cm]current page.north west);
+        \draw[line width=0.6pt] ([xshift=3.85cm,yshift=-8.2cm]current page.north west) -- ([xshift=3.85cm,yshift=-21.8cm]current page.north west);
+        % Logo de la escuela abajo a la izquierda, como en la plantilla
+        \node[anchor=south west, inner sep=0pt] at ([xshift=2.3cm,yshift=1.6cm]current page.south west) {\includegraphics[width=4.8cm]{logo_escom.png}};
+    \end{tikzpicture}
+
+    % Encabezado: logo IPN y nombre de la institución con líneas horizontales
+    \begin{minipage}[c]{0.2\textwidth}
         \centering
         \includegraphics[width=2.6cm]{logo_ipn.png}
     \end{minipage}
     \hfill
-    \begin{minipage}[c]{0.52\textwidth}
+    \begin{minipage}[c]{0.74\textwidth}
         \centering
-        {\Large \textbf{\color{guindaIPN} Instituto Politécnico Nacional}}\\[0.3em]
-        {\large \textbf{Escuela Superior de Cómputo}}\\[0.2em]
-        {\normalsize ESCOM}
-    \end{minipage}
-    \hfill
-    \begin{minipage}[c]{0.22\textwidth}
-        \centering
-        \includegraphics[width=2.6cm]{logo_escom.png}
+        {\large \textsc{Instituto Politécnico Nacional}}\\[0.6em]
+        \rule{\textwidth}{1.2pt}\\[0.15em]
+        \rule{\textwidth}{0.4pt}\\[0.7em]
+        {\normalsize \textsc{Escuela Superior de Cómputo}}\\[0.3em]
     \end{minipage}
 
-    \vspace{2.2cm}
+    \vspace{1.6cm}
 
-    % Título y asignatura
-    {\small \textbf{UNIDAD DE APRENDIZAJE}}\\[0.3em]
-    {\large Nombre de la Materia}\\[1.2cm]
+    \noindent\hspace*{\fill}\begin{minipage}{0.74\textwidth}
+        \centering
 
-    \rule{\textwidth}{1.2pt}\\[0.5cm]
-    {\huge \textbf{Título del Documento o Práctica}}\\[0.4cm]
-    {\large Subtítulo o Número de Práctica}\\[0.3cm]
-    \rule{\textwidth}{1.2pt}
+        % Título del reporte
+        {\LARGE \textsc{Reporte del reto 2}}\\[0.6em]
+        \begin{minipage}{0.95\textwidth}
+            \centering
+            {\large Búsqueda Armónica con manejo de restricciones por jerarquías estocásticas}
+        \end{minipage}\\[1.8cm]
 
-    \vfill
+        % Integrantes del equipo
+        \begin{minipage}{0.88\textwidth}
+            \textsc{Integrantes del equipo:}\\[0.3em]
+            \begin{itemize}
+                \item Camacho Aguilar Jimena Abigail
+                \item Frem Cortés José Angel
+                \item Juárez Barrios Axel Nicolás
+                \item Martínez Pérez Bryan Adrian
+            \end{itemize}
+        \end{minipage}
 
-    % Datos de alumnos, profesor y grupo
-    \begin{flushleft}
-        \textbf{Alumnos:} Nombre Apellido 1, Nombre Apellido 2\\[0.3em]
-        \textbf{Profesor(a):} Nombre del Profesor(a)\\[0.3em]
-        \textbf{Grupo:} 3CM1 \quad|\quad \textbf{Carrera:} Ingeniería en Sistemas Computacionales
-    \end{flushleft}
+        \vspace{1.2cm}
 
-    \vspace{1.2cm}
+        % Datos de asignatura, profesora, grupo y ciclo
+        {\normalsize \textsc{Asignatura:} Algoritmos Bioinspirados}\\[0.5em]
+        {\normalsize \textsc{Profesora:} Pescador Rojas Miriam}\\[0.5em]
+        {\normalsize \textsc{Grupo:} 5BM2 \quad|\quad \textsc{Ciclo escolar:} 2027--1}\\[0.5em]
 
-    % Fecha y lugar
-    {\normalsize Ciudad de México, \today}
+        \vspace{1.2cm}
+
+        % Fecha de entrega
+        {\normalsize Fecha de entrega: 15 de diciembre de 2026}
+    \end{minipage}
 
 \end{titlepage}
 
