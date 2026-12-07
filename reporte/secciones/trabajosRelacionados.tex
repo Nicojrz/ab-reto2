@@ -1,0 +1,16 @@
+\section{Trabajos relacionados}
+\label{sec:trabajos}
+
+La búsqueda armónica fue propuesta por Geem, Kim y Loganathan \cite{geem2001}. Posteriormente, Lee y Geem \cite{lee2005} la adaptaron a variables continuas y la evaluaron en problemas de diseño estructural y mecánico con restricciones, donde obtuvieron resultados competitivos frente a otras metaheurísticas.
+
+Una de las variantes más citadas es la búsqueda armónica mejorada de Mahdavi, Fesanghary y Damangir \cite{mahdavi2007}, en la que la tasa de ajuste de tono crece de forma lineal y el ancho de banda disminuye de forma exponencial. Así, el algoritmo explora al inicio y refina al final. Este trabajo adoptó su regla de ancho de banda decreciente.
+
+Omran y Mahdavi \cite{omran2008} propusieron la búsqueda armónica global, en la que el ajuste de tono toma el valor de la mejor armonía de la memoria en lugar de perturbarlo con un ancho de banda. Esto elimina ese parámetro y acelera la convergencia, aunque aumenta el riesgo de concentrar la memoria en una sola región.
+
+En cuanto al manejo de restricciones, Coello \cite{coello2000} propuso una penalización autoadaptativa en la que una segunda población evoluciona los coeficientes de penalización, y He y Wang \cite{he2007} aplicaron una idea similar con dos cúmulos de partículas. Ambos trabajos usaron como casos de prueba el resorte de compresión y la viga soldada.
+
+Deb \cite{deb2000} propuso eliminar los coeficientes de penalización mediante reglas de factibilidad. Una solución factible siempre gana a una infactible, dos factibles se comparan por su objetivo y dos infactibles por su violación. El método es sencillo, pero puede reducir la diversidad porque descarta muy pronto las soluciones infactibles cercanas a la frontera.
+
+El ranking estocástico de Runarsson y Yao \cite{runarsson2000} relaja esas reglas con una probabilidad $P_f$ de comparar por el objetivo aun cuando alguna solución sea infactible. Sus autores lo combinaron con estrategias evolutivas, recomendaron $P_f < 0.5$ y más tarde analizaron los sesgos de búsqueda que introduce el método \cite{runarsson2005}.
+
+A diferencia de los trabajos anteriores, en este artículo se integró el ranking estocástico a la búsqueda armónica y se estudió de forma explícita el efecto de $P_f$ en ambos problemas.

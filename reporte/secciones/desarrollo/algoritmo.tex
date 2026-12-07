@@ -1,57 +1,137 @@
-\section{Búsqueda armónica con ranking estocástico}
+\section{Propuesta de solución}
 \label{sec:algoritmo}
 
-La búsqueda armónica \cite{geem2001} mantiene una memoria armónica con HMS soluciones, llamadas armonías. En cada generación se improvisa una armonía nueva variable por variable. Con probabilidad HMCR, el valor de una variable se toma de una armonía elegida al azar de la memoria y, con probabilidad PAR, ese valor recibe un ajuste de tono, que consiste en sumarle una perturbación uniforme dentro de un ancho de banda $bw$. Con probabilidad $1 - \text{HMCR}$, el valor se genera al azar dentro de sus límites. De esta forma, HMCR regula cuánto se aprovecha lo aprendido, PAR introduce búsqueda local alrededor de las buenas armonías y la selección aleatoria conserva la exploración. La armonía nueva reemplaza a la peor de la memoria, por lo que el algoritmo funciona en estado estacionario y realiza una sola evaluación por generación.
+La propuesta consistió en una búsqueda armónica en estado estacionario cuya memoria se ordena con el ranking estocástico en lugar de compararse solo por el valor objetivo.
 
-En la versión original del método el ancho de banda es constante. Sin embargo, en las primeras pruebas de este trabajo ese valor fijo resultó demasiado pequeño para escapar de las zonas donde la memoria se concentraba al inicio y demasiado grande para refinar la solución al final, como se detalla en la sección \ref{sec:experimentos}. Por ello se adoptó la idea de la búsqueda armónica mejorada de Mahdavi y colaboradores \cite{mahdavi2007}, en la que el ancho de banda disminuye de forma exponencial con las generaciones. Para la variable $j$ en la generación $t$ se usó la ecuación \eqref{eq:anchoBanda}, donde $l_j$ y $u_j$ son los límites de la variable, $T$ es el número total de generaciones y $b_0$ y $b_T$ son las fracciones del rango al inicio y al final de la corrida.
+\subsection{Representación y evaluación de una armonía}
+
+Cada armonía es un vector real $\mathbf{x}$ con una componente por variable de diseño, tres en el resorte y cuatro en la viga. Cada componente se mantiene siempre dentro de sus límites $[l_j, u_j]$, de modo que las únicas restricciones que pueden violarse son las funciones $g_i$ de cada problema.
+
+Para cada armonía se calcularon su valor objetivo $f(\mathbf{x})$, la lista de restricciones $g_i(\mathbf{x})$ y su violación total $\phi(\mathbf{x})$. Una armonía se consideró factible cuando $\phi(\mathbf{x}) = 0$, es decir, cuando todas sus restricciones fueron menores o iguales a cero.
+
+La violación total se calculó con la ecuación \eqref{eq:violacion}.
+\begin{equation}
+\label{eq:violacion}
+\phi(\mathbf{x}) = \sum_{i} \max\bigl(0, g_i(\mathbf{x})\bigr)^2
+\end{equation}
+
+Las restricciones satisfechas no aportan a la suma, de modo que una solución con holgura en una restricción no compensa la violación de otra. Elevar al cuadrado cada violación, por su parte, penaliza más a las soluciones que se alejan mucho de la región factible que a las que la violan por poco, lo que favorece a las armonías cercanas a la frontera.
+
+\subsection{Inicialización de la memoria armónica}
+
+La memoria armónica se inicializó con HMS armonías generadas de forma uniforme dentro de los límites, con $x_j = l_j + (u_j - l_j)\,r$ y $r \sim U(0, 1)$, sin incluir ninguna solución conocida. Después de evaluarlas, la memoria se ordenó con el ranking estocástico, de modo que desde el inicio la primera posición correspondió a la mejor armonía según ese criterio.
+
+\subsection{Improvisación de una armonía nueva}
+
+La búsqueda armónica \cite{geem2001} improvisa en cada generación una armonía nueva variable por variable, como se muestra en el algoritmo \ref{alg:improvisar}. Con probabilidad HMCR, el valor de una variable se toma de una armonía elegida al azar de la memoria, y en caso contrario se genera al azar dentro de sus límites. En los algoritmos, $r$ denota un número aleatorio uniforme en $[0, 1]$ que se genera de nuevo en cada uso.
+
+Cuando el valor proviene de la memoria, con probabilidad PAR recibe además un ajuste de tono, que consiste en sumarle una perturbación uniforme dentro de un ancho de banda $bw_j$. Si el resultado sale de los límites de la variable, se recorta al límite más cercano, por lo que la armonía nueva siempre respeta los rangos de diseño.
+
+De esta forma, HMCR regula cuánto se aprovecha lo aprendido, PAR introduce búsqueda local alrededor de las buenas armonías y la selección aleatoria conserva la exploración. Como cada variable elige de forma independiente la armonía de la que copia su valor, la armonía nueva puede combinar componentes de varias armonías, de manera similar a una recombinación.
+
+En la versión original del método el ancho de banda es constante. Sin embargo, en las primeras pruebas de este trabajo ese valor fijo resultó demasiado pequeño para escapar de las zonas donde la memoria se concentraba al inicio y demasiado grande para refinar la solución al final, como se detalla en la sección \ref{sec:experimentos}.
+
+Por ello se adoptó la idea de la búsqueda armónica mejorada \cite{mahdavi2007}, en la que el ancho de banda disminuye de forma exponencial. En esta regla, $T$ es el número total de generaciones y $b_0$ y $b_T$ son las fracciones del rango al inicio y al final de la corrida.
+
+Para la variable $j$ en la generación $t$ se usó la ecuación \eqref{eq:anchoBanda}.
 \begin{equation}
 \label{eq:anchoBanda}
 bw_j(t) = b_0 \left(\frac{b_T}{b_0}\right)^{t/T} (u_j - l_j)
 \end{equation}
-Con esta regla el ajuste de tono permite saltos amplios mientras la memoria todavía es diversa y se convierte en una búsqueda local fina hacia el final, sin agregar operadores nuevos al algoritmo.
 
-Por sí misma, la búsqueda armónica solo compara valores de la función objetivo, de modo que fue necesario definir qué significa que una armonía sea peor que otra cuando existen restricciones. Para ello, cada solución se evaluó con su valor objetivo $f(\mathbf{x})$ y con su violación total $\phi(\mathbf{x}) = \sum_i \max(0, g_i(\mathbf{x}))^2$, de manera que una solución es factible cuando $\phi(\mathbf{x}) = 0$. Las restricciones satisfechas no aportan a la suma, de modo que una solución con holgura en una restricción no compensa la violación de otra. Elevar al cuadrado cada violación, por su parte, penaliza más a las soluciones que se alejan mucho de la región factible que a las que la violan por poco, lo que favorece a las armonías cercanas a la frontera.
+Con esta regla el ajuste de tono permite saltos amplios mientras la memoria todavía es diversa y se convierte en una búsqueda local fina hacia el final. Además, definir el ancho de banda como fracción del rango hace que el paso sea proporcional a la escala de cada variable.
 
-Sobre esta medida se aplicó el ranking estocástico \cite{runarsson2000}, que ordena la memoria con un procedimiento similar al ordenamiento de burbuja. En cada comparación entre dos soluciones adyacentes se compara por $f$ si ambas son factibles o si un número aleatorio uniforme resulta menor que $P_f$, y en caso contrario se compara por $\phi$. La motivación de este esquema es evitar el ajuste de coeficientes de penalización. En una función de penalización estática, el valor de la solución se calcula como $f + r\,\phi$, y la elección del coeficiente $r$ determina el resultado, ya que un valor bajo permite que la búsqueda converja a soluciones infactibles y un valor alto reduce la búsqueda a minimizar la violación. El ranking estocástico sustituye ese coeficiente por una probabilidad, que tiene un significado directo y no depende de la escala de $f$ ni de $\phi$. Si $P_f = 0$, el orden favorece siempre a las soluciones con menor violación, lo que puede estancar la búsqueda en la frontera de la región factible. Por el contrario, valores mayores de $P_f$ permiten que soluciones infactibles con buen valor objetivo ocupen posiciones altas y guíen la búsqueda a través de zonas infactibles. Runarsson y Yao recomendaron $P_f < 0.5$, ya que con valores mayores el orden queda dominado por el objetivo y la población puede converger hacia soluciones infactibles.
+\begin{algorithm}[htbp]
+\caption{Improvisación de una armonía nueva en la generación $t$}
+\label{alg:improvisar}
+\small
+\begin{algorithmic}[1]
+\Function{ImprovisarArmonia}{$HM$, $t$}
+  \For{cada variable $j = 1, \dots, n$}
+    \If{$r < \text{HMCR}$} \Comment{consideración de memoria}
+      \State $x_j \gets$ componente $j$ de una armonía elegida al azar de $HM$
+      \If{$r < \text{PAR}$} \Comment{ajuste de tono}
+        \State $bw_j \gets b_0\,(b_T / b_0)^{t/T}\,(u_j - l_j)$
+        \State $x_j \gets x_j + bw_j\,(2r - 1)$
+      \EndIf
+    \Else \Comment{selección aleatoria}
+      \State $x_j \gets l_j + (u_j - l_j)\,r$
+    \EndIf
+    \State $x_j \gets \min(\max(x_j, l_j), u_j)$
+  \EndFor
+  \State calcular $f(\mathbf{x})$, $g(\mathbf{x})$, $\phi(\mathbf{x})$ y la factibilidad de $\mathbf{x}$
+  \State \Return $\mathbf{x}$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
 
-En la integración de ambos métodos, la armonía improvisada se agregó al final de la memoria, se ordenó la memoria completa con el ranking estocástico y se eliminó la última armonía. La primera armonía del orden se consideró la mejor de la generación, aunque no necesariamente es factible. Por esa razón, al final de cada corrida se reportó por separado la mejor solución factible de la memoria, entendida como la de menor $f$ entre las factibles. Cabe señalar que la memoria ya se encuentra ordenada antes de agregar la armonía nueva, por lo que el ordenamiento parte de una lista casi ordenada. Sin embargo, el ranking no es un orden determinista, pues cada comparación usa un número aleatorio nuevo, y por ello una armonía puede cambiar de posición entre generaciones aunque no se haya modificado. Este efecto es intencional, ya que impide que una sola armonía, factible o no, domine la memoria de forma permanente.
+\subsection{Manejo de restricciones con ranking estocástico}
 
-La figura \ref{fig:pseudocodigo} resume el procedimiento completo.
+Por sí misma, la búsqueda armónica solo compara valores de la función objetivo, de modo que fue necesario definir qué significa que una armonía sea peor que otra cuando existen restricciones. Para ello se aplicó el ranking estocástico \cite{runarsson2000}, que ordena la memoria con un procedimiento similar al ordenamiento de burbuja, como se muestra en el algoritmo \ref{alg:ranking}.
 
-\begin{figure}[ht]
-\centering
-\footnotesize
-\begin{verbatim}
-Algoritmo BusquedaArmonicaRankingEstocastico(problema, Pf, parametros)
-  HM <- HMS armonias aleatorias uniformes dentro de los limites
-  evaluar f, g y phi de cada armonia de HM
-  HM <- RankingEstocastico(HM, Pf)
-  para generacion <- 1 hasta maxIter
-    para cada variable j
-      si u < HMCR entonces
-        x[j] <- valor j de una armonia aleatoria de HM
-        si u < PAR entonces
-          bw <- b0 * (bT / b0)^(generacion / maxIter) * (limSup[j] - limInf[j])
-          x[j] <- x[j] + bw * (2u - 1)
-      si no
-        x[j] <- limInf[j] + (limSup[j] - limInf[j]) * u
-      recortar x[j] a [limInf[j], limSup[j]]
-    evaluar f, g y phi de x y agregar x al final de HM
-    HM <- RankingEstocastico(HM, Pf)
-    eliminar el ultimo elemento de HM
-    registrar f de HM[1] y el porcentaje de factibles de HM
-  regresar HM[1] y la mejor armonia factible de HM
+En cada comparación entre dos soluciones adyacentes se compara por $f$ si ambas son factibles o si un número aleatorio uniforme resulta menor que $P_f$, y en caso contrario se compara por $\phi$. El recorrido se repite hasta $N$ veces, con $N$ el tamaño de la lista, y termina antes si una pasada no realiza ningún intercambio.
 
-Algoritmo RankingEstocastico(lista, Pf)
-  repetir hasta len(lista) pasadas
-    para cada par adyacente (a, b) de la lista
-      si (a y b son factibles) o (u < Pf) entonces
-        si f(a) > f(b) entonces intercambiar a y b
-      si no
-        si phi(a) > phi(b) entonces intercambiar a y b
-    si la pasada no hizo intercambios entonces terminar
-  regresar lista
-\end{verbatim}
-\caption{Pseudocódigo de la búsqueda armónica con ranking estocástico, donde u representa un número aleatorio uniforme en [0, 1] generado en cada uso.}
-\label{fig:pseudocodigo}
-\end{figure}
+La motivación de este esquema es evitar el ajuste del coeficiente $r_p$ de una penalización $f + r_p\,\phi$, que se sustituye por una probabilidad con significado directo e independiente de la escala de $f$ y de $\phi$. Si $P_f = 0$, el orden favorece siempre a las soluciones con menor violación, lo que puede estancar la búsqueda en la frontera de la región factible.
+
+Por el contrario, valores mayores de $P_f$ permiten que soluciones infactibles con buen valor objetivo ocupen posiciones altas y guíen la búsqueda a través de zonas infactibles. Runarsson y Yao recomendaron $P_f < 0.5$, ya que con valores mayores el orden queda dominado por el objetivo y la población puede converger hacia soluciones infactibles.
+
+\begin{algorithm}[htbp]
+\caption{Ranking estocástico de Runarsson y Yao}
+\label{alg:ranking}
+\small
+\begin{algorithmic}[1]
+\Function{RankingEstocastico}{$lista$, $P_f$}
+  \State $N \gets$ número de elementos de $lista$
+  \For{$pasada = 1, \dots, N$}
+    \State $intercambio \gets$ falso
+    \For{$j = 1, \dots, N - 1$}
+      \State $a \gets lista[j]$, \; $b \gets lista[j+1]$
+      \If{($a$ y $b$ son factibles) o ($r < P_f$)}
+        \State $peor \gets f(a) > f(b)$ \Comment{comparación por objetivo}
+      \Else
+        \State $peor \gets \phi(a) > \phi(b)$ \Comment{comparación por violación}
+      \EndIf
+      \If{$peor$}
+        \State intercambiar $lista[j]$ y $lista[j+1]$; \; $intercambio \gets$ verdadero
+      \EndIf
+    \EndFor
+    \If{no $intercambio$} \State \textbf{terminar} \EndIf
+  \EndFor
+  \State \Return $lista$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Integración y ciclo principal}
+
+En la integración de ambos métodos, la armonía improvisada se agregó al final de la memoria, se ordenó la memoria completa con el ranking estocástico y se eliminó la última armonía. Así, el algoritmo funciona en estado estacionario y realiza una sola evaluación por generación, como se resume en el algoritmo \ref{alg:busqueda}.
+
+La primera armonía del orden se consideró la mejor de la generación, aunque no necesariamente es factible. Por esa razón, al final de cada corrida se reportó por separado la mejor solución factible de la memoria, entendida como la de menor $f$ entre las factibles.
+
+Cabe señalar que la memoria ya se encuentra ordenada antes de agregar la armonía nueva, por lo que el ordenamiento parte de una lista casi ordenada. Sin embargo, el ranking no es un orden determinista, pues cada comparación usa un número aleatorio nuevo, y por ello una armonía puede cambiar de posición entre generaciones aunque no se haya modificado.
+
+Este efecto es intencional, ya que impide que una sola armonía, factible o no, domine la memoria de forma permanente. En cada generación se registraron además el valor objetivo de la primera armonía, su factibilidad y el porcentaje de armonías factibles en la memoria, que después se usaron en las gráficas.
+
+En cuanto al costo, cada corrida realizó HMS evaluaciones iniciales y una por generación, es decir, 20020 evaluaciones con los parámetros finales. El ranking realiza a lo sumo $N(N-1)$ comparaciones por generación, con $N = \text{HMS} + 1$, por lo que su costo es cuadrático en el tamaño de la memoria y motivó conservar una memoria pequeña.
+
+\begin{algorithm}[htbp]
+\caption{Búsqueda armónica con ranking estocástico}
+\label{alg:busqueda}
+\small
+\begin{algorithmic}[1]
+\Require problema con $f$, $g$, $l$ y $u$; parámetros HMS, HMCR, PAR, $b_0$, $b_T$, $T$; probabilidad $P_f$; semilla
+\Ensure mejor armonía según el ranking, mejor armonía factible e historial
+\State inicializar el generador de números aleatorios con la semilla
+\State $HM \gets$ HMS armonías con $x_j = l_j + (u_j - l_j)\,r$, evaluadas con $f$, $g$ y $\phi$
+\State $HM \gets$ \Call{RankingEstocastico}{$HM$, $P_f$}
+\For{$t = 1, \dots, T$}
+  \State $\mathbf{x} \gets$ \Call{ImprovisarArmonia}{$HM$, $t$}
+  \State agregar $\mathbf{x}$ al final de $HM$
+  \State $HM \gets$ \Call{RankingEstocastico}{$HM$, $P_f$}
+  \State eliminar el último elemento de $HM$ \Comment{la peor según el ranking}
+  \State registrar $f(HM[1])$, la factibilidad de $HM[1]$ y el porcentaje de factibles de $HM$
+\EndFor
+\State $mejorFactible \gets$ armonía factible de menor $f$ en $HM$, o ninguna si no existe
+\State \Return $HM[1]$, $mejorFactible$ y el historial
+\end{algorithmic}
+\end{algorithm}

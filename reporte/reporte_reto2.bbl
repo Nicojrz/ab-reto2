@@ -1,32 +1,185 @@
-\begin{thebibliography}{1}
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\bibitem{coello2000}
-Carlos~A. Coello~Coello.
-\newblock Use of a self-adaptive penalty approach for engineering optimization
-  problems.
-\newblock {\em Computers in Industry}, 41(2):113--127, 2000.
+\begin{thebibliography}{12}
 
-\bibitem{geem2001}
-Zong~Woo Geem, Joong~Hoon Kim, and G.~V. Loganathan.
-\newblock A new heuristic optimization algorithm: Harmony search.
-\newblock {\em Simulation}, 76(2):60--68, 2001.
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
 
-\bibitem{mahdavi2007}
-M.~Mahdavi, M.~Fesanghary, and E.~Damangir.
-\newblock An improved harmony search algorithm for solving optimization
-  problems.
-\newblock {\em Applied Mathematics and Computation}, 188(2):1567--1579, 2007.
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
 
-\bibitem{neorl2021}
-Majdi~I. Radaideh et~al.
-\newblock {NEORL}: Neuroevolution optimization with reinforcement learning.
-\newblock \url{https://neorl.readthedocs.io}, 2021.
-\newblock arXiv:2112.07057.
+\bibitem[Coello~Coello(2000)]%
+        {coello2000}
+\bibfield{author}{\bibinfo{person}{Carlos~A. Coello~Coello}.}
+  \bibinfo{year}{2000}\natexlab{}.
+\newblock \showarticletitle{Use of a Self-Adaptive Penalty Approach for
+  Engineering Optimization Problems}.
+\newblock \bibinfo{journal}{\emph{Computers in Industry}} \bibinfo{volume}{41},
+  \bibinfo{number}{2} (\bibinfo{year}{2000}), \bibinfo{pages}{113--127}.
+\newblock
 
-\bibitem{runarsson2000}
-Thomas~Philip Runarsson and Xin Yao.
-\newblock Stochastic ranking for constrained evolutionary optimization.
-\newblock {\em IEEE Transactions on Evolutionary Computation}, 4(3):284--294,
-  2000.
+
+\bibitem[Coello~Coello(2002)]%
+        {coello2002}
+\bibfield{author}{\bibinfo{person}{Carlos~A. Coello~Coello}.}
+  \bibinfo{year}{2002}\natexlab{}.
+\newblock \showarticletitle{Theoretical and Numerical Constraint-Handling
+  Techniques Used with Evolutionary Algorithms: A Survey of the State of the
+  Art}.
+\newblock \bibinfo{journal}{\emph{Computer Methods in Applied Mechanics and
+  Engineering}} \bibinfo{volume}{191}, \bibinfo{number}{11--12}
+  (\bibinfo{year}{2002}), \bibinfo{pages}{1245--1287}.
+\newblock
+
+
+\bibitem[Deb(2000)]%
+        {deb2000}
+\bibfield{author}{\bibinfo{person}{Kalyanmoy Deb}.}
+  \bibinfo{year}{2000}\natexlab{}.
+\newblock \showarticletitle{An Efficient Constraint Handling Method for Genetic
+  Algorithms}.
+\newblock \bibinfo{journal}{\emph{Computer Methods in Applied Mechanics and
+  Engineering}} \bibinfo{volume}{186}, \bibinfo{number}{2--4}
+  (\bibinfo{year}{2000}), \bibinfo{pages}{311--338}.
+\newblock
+
+
+\bibitem[Geem et~al\mbox{.}(2001)]%
+        {geem2001}
+\bibfield{author}{\bibinfo{person}{Zong~Woo Geem}, \bibinfo{person}{Joong~Hoon
+  Kim}, {and} \bibinfo{person}{G.~V. Loganathan}.}
+  \bibinfo{year}{2001}\natexlab{}.
+\newblock \showarticletitle{A New Heuristic Optimization Algorithm: Harmony
+  Search}.
+\newblock \bibinfo{journal}{\emph{Simulation}} \bibinfo{volume}{76},
+  \bibinfo{number}{2} (\bibinfo{year}{2001}), \bibinfo{pages}{60--68}.
+\newblock
+
+
+\bibitem[He and Wang(2007)]%
+        {he2007}
+\bibfield{author}{\bibinfo{person}{Qie He} {and} \bibinfo{person}{Ling Wang}.}
+  \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{An Effective Co-Evolutionary Particle Swarm
+  Optimization for Constrained Engineering Design Problems}.
+\newblock \bibinfo{journal}{\emph{Engineering Applications of Artificial
+  Intelligence}} \bibinfo{volume}{20}, \bibinfo{number}{1}
+  (\bibinfo{year}{2007}), \bibinfo{pages}{89--99}.
+\newblock
+
+
+\bibitem[Lee and Geem(2005)]%
+        {lee2005}
+\bibfield{author}{\bibinfo{person}{Kang~Seok Lee} {and}
+  \bibinfo{person}{Zong~Woo Geem}.} \bibinfo{year}{2005}\natexlab{}.
+\newblock \showarticletitle{A New Meta-Heuristic Algorithm for Continuous
+  Engineering Optimization: Harmony Search Theory and Practice}.
+\newblock \bibinfo{journal}{\emph{Computer Methods in Applied Mechanics and
+  Engineering}} \bibinfo{volume}{194}, \bibinfo{number}{36--38}
+  (\bibinfo{year}{2005}), \bibinfo{pages}{3902--3933}.
+\newblock
+
+
+\bibitem[Mahdavi et~al\mbox{.}(2007)]%
+        {mahdavi2007}
+\bibfield{author}{\bibinfo{person}{M. Mahdavi}, \bibinfo{person}{M.
+  Fesanghary}, {and} \bibinfo{person}{E. Damangir}.}
+  \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{An Improved Harmony Search Algorithm for Solving
+  Optimization Problems}.
+\newblock \bibinfo{journal}{\emph{Appl. Math. Comput.}} \bibinfo{volume}{188},
+  \bibinfo{number}{2} (\bibinfo{year}{2007}), \bibinfo{pages}{1567--1579}.
+\newblock
+
+
+\bibitem[Mezura-Montes and Coello~Coello(2011)]%
+        {mezura2011}
+\bibfield{author}{\bibinfo{person}{Efrén Mezura-Montes} {and}
+  \bibinfo{person}{Carlos~A. Coello~Coello}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{Constraint-Handling in Nature-Inspired Numerical
+  Optimization: Past, Present and Future}.
+\newblock \bibinfo{journal}{\emph{Swarm and Evolutionary Computation}}
+  \bibinfo{volume}{1}, \bibinfo{number}{4} (\bibinfo{year}{2011}),
+  \bibinfo{pages}{173--194}.
+\newblock
+
+
+\bibitem[Omran and Mahdavi(2008)]%
+        {omran2008}
+\bibfield{author}{\bibinfo{person}{Mahamed G.~H. Omran} {and}
+  \bibinfo{person}{Mehrdad Mahdavi}.} \bibinfo{year}{2008}\natexlab{}.
+\newblock \showarticletitle{Global-Best Harmony Search}.
+\newblock \bibinfo{journal}{\emph{Appl. Math. Comput.}} \bibinfo{volume}{198},
+  \bibinfo{number}{2} (\bibinfo{year}{2008}), \bibinfo{pages}{643--656}.
+\newblock
+
+
+\bibitem[Radaideh et~al\mbox{.}(2021)]%
+        {neorl2021}
+\bibfield{author}{\bibinfo{person}{Majdi~I. Radaideh} {et~al\mbox{.}}}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \bibinfo{title}{{NEORL}: NeuroEvolution Optimization with
+  Reinforcement Learning}.
+\newblock \bibinfo{howpublished}{\url{https://neorl.readthedocs.io}}.
+\newblock
+\newblock
+\shownote{arXiv:2112.07057}.
+
+
+\bibitem[Runarsson and Yao(2000)]%
+        {runarsson2000}
+\bibfield{author}{\bibinfo{person}{Thomas~Philip Runarsson} {and}
+  \bibinfo{person}{Xin Yao}.} \bibinfo{year}{2000}\natexlab{}.
+\newblock \showarticletitle{Stochastic Ranking for Constrained Evolutionary
+  Optimization}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Evolutionary
+  Computation}} \bibinfo{volume}{4}, \bibinfo{number}{3}
+  (\bibinfo{year}{2000}), \bibinfo{pages}{284--294}.
+\newblock
+
+
+\bibitem[Runarsson and Yao(2005)]%
+        {runarsson2005}
+\bibfield{author}{\bibinfo{person}{Thomas~Philip Runarsson} {and}
+  \bibinfo{person}{Xin Yao}.} \bibinfo{year}{2005}\natexlab{}.
+\newblock \showarticletitle{Search Biases in Constrained Evolutionary
+  Optimization}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Systems, Man, and
+  Cybernetics, Part C}} \bibinfo{volume}{35}, \bibinfo{number}{2}
+  (\bibinfo{year}{2005}), \bibinfo{pages}{233--243}.
+\newblock
+
 
 \end{thebibliography}

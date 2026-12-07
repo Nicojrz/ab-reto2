@@ -1,43 +1,54 @@
 \section{Descripción de los problemas}
 \label{sec:problemas}
 
-Ambos problemas son de minimización y se expresan en la forma estándar, en la que una solución es factible cuando todas sus restricciones cumplen $g_i(\mathbf{x}) \le 0$. Las formulaciones utilizadas fueron las de la biblioteca NEORL \cite{neorl2021}.
+Ambos problemas son de minimización y una solución es factible cuando todas sus restricciones cumplen $g_i(\mathbf{x}) \le 0$. Las formulaciones utilizadas fueron las de la biblioteca NEORL \cite{neorl2021}.
 
 \subsection{Diseño de un resorte de compresión}
 
-El primer problema consistió en minimizar el peso de un resorte de compresión sujeto a restricciones de deflexión mínima, esfuerzo cortante, frecuencia de oscilación y diámetro exterior. Las variables fueron el diámetro del alambre $x_1 \in [0.05, 2.0]$, el diámetro medio de la espira $x_2 \in [0.25, 1.30]$ y el número de espiras activas $x_3 \in [2.0, 15.0]$. El enunciado del reto asignaba el diámetro medio a la primera variable y el diámetro del alambre a la segunda; sin embargo, las fórmulas y los rangos solo son coherentes con la asignación anterior, por lo que se implementaron las fórmulas tal como se muestran en la ecuación \eqref{eq:resorte}.
+El primer problema consistió en minimizar el peso de un resorte de compresión. Las variables fueron el diámetro del alambre $x_1 \in [0.05, 2.0]$, el diámetro medio de la espira $x_2 \in [0.25, 1.30]$ y el número de espiras activas $x_3 \in [2.0, 15.0]$.
+
+El enunciado del reto asignaba el diámetro medio a la primera variable y el diámetro del alambre a la segunda. Sin embargo, las fórmulas y los rangos solo son coherentes con la asignación anterior.
+
+Por ello se implementaron las fórmulas tal como se muestran en la ecuación \eqref{eq:resorte}.
 \begin{equation}
 \label{eq:resorte}
 \begin{aligned}
 \min\; f(\mathbf{x}) &= (x_3 + 2)\, x_2\, x_1^2, &
-g_1 &= 1 - \frac{x_2^3 x_3}{71785\, x_1^4}, &
-g_3 &= 1 - \frac{140.45\, x_1}{x_2^2 x_3},\\
+g_1 &= 1 - \frac{x_2^3 x_3}{71785\, x_1^4}, \\
 g_2 &= \frac{4x_2^2 - x_1 x_2}{12566\,(x_2 x_1^3 - x_1^4)} + \frac{1}{5108\, x_1^2} - 1, &
-g_4 &= \frac{x_1 + x_2}{1.5} - 1.
+g_3 &= 1 - \frac{140.45\, x_1}{x_2^2 x_3},\\
+& & g_4 &= \frac{x_1 + x_2}{1.5} - 1.
 \end{aligned}
 \end{equation}
-La restricción $g_1$ impone una deflexión mínima del resorte bajo carga, $g_2$ limita el esfuerzo cortante en el alambre, $g_3$ establece una frecuencia de oscilación mínima para evitar resonancia y $g_4$ restringe el diámetro exterior del resorte. El peso crece con el diámetro del alambre al cuadrado, por lo que el objetivo empuja a reducir $x_1$, mientras que $g_1$ y $g_2$ impiden que el alambre sea demasiado delgado. Como consecuencia, el óptimo se encuentra en la frontera de la región factible, con $g_1$ y $g_2$ activas.
 
-El mejor valor conocido para este problema es $f \approx 0.012665$, que se alcanza en $\mathbf{x} \approx (0.05169, 0.35673, 11.2871)$. Este punto tiene un valor objetivo muy pequeño en comparación con el resto del espacio de búsqueda, ya que una solución aleatoria dentro de los límites suele pesar cientos de veces más.
+La restricción $g_1$ impone una deflexión mínima, $g_2$ limita el esfuerzo cortante, $g_3$ fija una frecuencia de oscilación mínima y $g_4$ restringe el diámetro exterior. Como el peso crece con $x_1^2$, el objetivo empuja a reducir el alambre, mientras que $g_1$ y $g_2$ lo impiden, de modo que el óptimo queda en la frontera factible con ambas activas.
+
+El mejor valor conocido es $f \approx 0.012665$, que se alcanza en el punto $\mathbf{x} \approx (0.05169, 0.35673, 11.2871)$, mientras que una solución aleatoria dentro de los límites suele pesar cientos de veces más.
 
 \subsection{Diseño de una viga soldada}
 
-El segundo problema consistió en minimizar el costo de fabricación de una viga de acero soldada a un soporte, que sostiene una carga $P = 6000$ lb en su extremo libre. Las variables fueron la altura de la soldadura $x_1 \in [0.1, 2.0]$, la longitud de la soldadura $x_2 \in [0.1, 10.0]$, la altura de la barra $x_3 \in [0.1, 10.0]$ y su espesor $x_4 \in [0.1, 2.0]$. Las constantes fueron la longitud $L = 14$ in, los módulos $E = 30 \times 10^6$ psi y $G = 12 \times 10^6$ psi, y los límites admisibles $\tau_{\max} = 13600$ psi, $\sigma_{\max} = 30000$ psi y $\delta_{\max} = 0.25$ in. El modelo completo se presenta en la ecuación \eqref{eq:viga}.
+El segundo problema consistió en minimizar el costo de fabricación de una viga de acero soldada a un soporte, que sostiene una carga $P = 6000$ lb en su extremo libre. Las variables fueron la altura $x_1 \in [0.1, 2.0]$ y la longitud $x_2 \in [0.1, 10.0]$ de la soldadura, y la altura $x_3 \in [0.1, 10.0]$ y el espesor $x_4 \in [0.1, 2.0]$ de la barra.
+
+Las constantes fueron $L = 14$ in, $E = 30 \times 10^6$ psi, $G = 12 \times 10^6$ psi, $\tau_{\max} = 13600$ psi, $\sigma_{\max} = 30000$ psi y $\delta_{\max} = 0.25$ in.
+
+El modelo completo se presenta en la ecuación \eqref{eq:viga}.
 \begin{equation}
 \label{eq:viga}
 \begin{aligned}
 \min\; f(\mathbf{x}) &= 1.10471\, x_1^2 x_2 + 0.04811\, x_3 x_4 (14 + x_2), \\
 g_1 &= \tau(\mathbf{x}) - \tau_{\max}, \;\;
 g_2 = \sigma(\mathbf{x}) - \sigma_{\max}, \;\;
-g_3 = x_1 - x_4,\\
-g_4 &= 0.10471\, x_1^2 + 0.04811\, x_3 x_4 (14 + x_2) - 5, \;\;
+g_3 = x_1 - x_4, \;\;
 g_5 = 0.125 - x_1,\\
-g_6 &= \delta(\mathbf{x}) - \delta_{\max}, \quad
+g_4 &= 0.10471\, x_1^2 + 0.04811\, x_3 x_4 (14 + x_2) - 5, \;\;
+g_6 = \delta(\mathbf{x}) - \delta_{\max}, \;\;
 g_7 = P - P_c(\mathbf{x}).
 \end{aligned}
 \end{equation}
 
-Cada restricción representa un modo de falla o una condición de fabricación. Las restricciones $g_1$ y $g_2$ limitan el esfuerzo cortante en la soldadura y el esfuerzo de flexión en la barra, $g_3$ exige que la soldadura no sea más gruesa que la barra, $g_4$ acota el costo de los materiales, $g_5$ fija una altura mínima de soldadura, $g_6$ limita la deflexión del extremo y $g_7$ evita que la barra falle por pandeo. Las cantidades físicas que aparecen en las restricciones dependen de varias magnitudes auxiliares, que se definen en la ecuación \eqref{eq:vigaAux}. El esfuerzo cortante $\tau$ combina un término directo $\tau'$ y uno torsional $\tau''$, mientras que $\sigma$, $\delta$ y $P_c$ representan el esfuerzo de flexión, la deflexión en el extremo y la carga crítica de pandeo.
+Las restricciones $g_1$ y $g_2$ limitan el esfuerzo cortante en la soldadura y el de flexión en la barra, $g_3$ exige que la soldadura no sea más gruesa que la barra, $g_4$ acota el costo de los materiales y $g_5$ fija una altura mínima de soldadura. Finalmente, $g_6$ limita la deflexión del extremo y $g_7$ evita la falla por pandeo.
+
+Las magnitudes auxiliares que aparecen en estas restricciones se definen en la ecuación \eqref{eq:vigaAux}.
 \begin{equation}
 \label{eq:vigaAux}
 \begin{gathered}
@@ -49,9 +60,10 @@ R &= \sqrt{\frac{x_2^2}{4} + \left(\frac{x_1 + x_3}{2}\right)^2},\\
 \sigma &= \frac{6 P L}{x_4 x_3^2}, &
 \tau &= \sqrt{\tau'^2 + \frac{\tau' \tau'' x_2}{R} + \tau''^2},\\
 \delta &= \frac{4 P L^3}{E x_3^3 x_4}, &
-J &= 2\sqrt{2}\, x_1 x_2 \left[\frac{x_2^2}{12} + \left(\frac{x_1 + x_3}{2}\right)^2\right],
+& & J &= 2\sqrt{2}\, x_1 x_2 \left[\frac{x_2^2}{12} + \left(\frac{x_1 + x_3}{2}\right)^2\right],
 \end{aligned}\\[0.5em]
 P_c = \frac{4.013\, E \sqrt{x_3^2 x_4^6 / 36}}{L^2}\left(1 - \frac{x_3}{2L}\sqrt{\frac{E}{4G}}\right).
 \end{gathered}
 \end{equation}
-El mejor valor conocido es $f \approx 1.7249$ en $\mathbf{x} \approx (0.2057, 3.4705, 9.0366, 0.2057)$. Antes de los experimentos se evaluaron los dos vectores óptimos en la implementación, y se obtuvieron $f = 0.012664$ y $f = 1.7246$, valores que difieren de los reportados en menos de 0.03\,\%. Las restricciones activas quedaron prácticamente en cero, con residuos positivos muy pequeños frente a su escala, como 2 psi en $g_1$ y 4.5 psi en $g_2$ de la viga, atribuibles al redondeo de los vectores publicados. Esta prueba permitió descartar errores en las fórmulas. Además, se observó que en ambos óptimos varias restricciones son activas al mismo tiempo, lo que implica que el algoritmo debe aproximarse a la frontera de la región factible para encontrarlos, y no basta con mantenerse en su interior.
+
+El mejor valor conocido es $f \approx 1.7249$ en $\mathbf{x} \approx (0.2057, 3.4705, 9.0366, 0.2057)$. Al evaluar los dos vectores óptimos en la implementación se obtuvieron $f = 0.012664$ y $f = 1.7246$, con diferencias menores a 0.03\,\% y residuos de restricción atribuibles al redondeo, lo que permitió descartar errores en las fórmulas. En ambos óptimos varias restricciones son activas, por lo que el algoritmo debe aproximarse a la frontera.

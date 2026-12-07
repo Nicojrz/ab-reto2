@@ -1,13 +1,39 @@
-\section{Análisis de resultados}
+\section{Discusión de resultados}
 \label{sec:analisis}
 
-En cuanto al comportamiento de las gráficas, con $P_f = 0.2$ y $P_f = 0.45$ las curvas de ambos problemas mostraron un descenso rápido durante las primeras 500 generaciones, seguido de mejoras escalonadas cada vez más pequeñas. En la viga, la mediana con $P_f = 0.2$ llegó a menos de 1\,\% de su valor final en la generación 13255 y la de $P_f = 0.45$ en la 13126, lo que indica que la reducción gradual del ancho de banda siguió aportando mejoras durante buena parte de la corrida. En el resorte, en cambio, la mediana con $P_f = 0.2$ se detuvo en 0.014074 desde la generación 2052 y ya no cambió de forma apreciable, mientras que la de $P_f = 0.45$ continuó descendiendo hasta la generación 5797. Con $P_f = 0.45$ aparecieron además marcas de infactibilidad dispersas a lo largo de toda la corrida, que coincidieron con caídas bruscas de la curva hasta 0.0029 en el resorte y 0.26 en la viga. Estas caídas corresponden a armonías infactibles que el ranking colocó temporalmente en la primera posición. Por el contrario, con $P_f = 0.8$ las curvas descendieron hasta 0.0025 en el resorte y 0.0079 en la viga, valores muy inferiores a los óptimos conocidos y que corresponden a la solución con todas las variables en su límite inferior. Este resultado indica que la memoria convergió hacia el mínimo de la función objetivo sin restricciones, en una zona completamente infactible.
+La discusión se organizó alrededor de las tres preguntas planteadas en el reto.
 
-Respecto al mejor valor de $P_f$, en el resorte $P_f = 0.45$ fue claramente superior. Su promedio fue de 0.012721 con una desviación estándar del orden de $10^{-6}$, y su peor corrida, de 0.012725, superó a la mediana de $P_f = 0.2$, que fue de 0.014074. Al revisar las soluciones se encontró que todas las corridas con $P_f = 0.45$ terminaron en el mismo punto, cercano a $\mathbf{x} = (0.05, 0.3174, 14.03)$, con $g_1$ y $g_2$ activas y el diámetro del alambre en su límite inferior. Este punto, situado en el límite inferior del diámetro del alambre, es un óptimo local que queda 0.44\,\% por encima del óptimo reportado, el cual se ubica sobre la misma curva de restricciones activas pero con un alambre ligeramente más grueso y menos espiras. Las corridas con $P_f = 0.2$ también terminaron sobre esa curva, aunque en puntos con un alambre de 0.061 a 0.066 y entre 2.7 y 4.2 espiras, lejos de ambos óptimos. Desplazarse a lo largo de la curva exige modificar las tres variables de forma coordinada, y casi cualquier paso viola ligeramente $g_1$ o $g_2$. Con $P_f = 0.2$ esas armonías se compararon por violación en la mayoría de los casos, quedaron al final del orden y se eliminaron, por lo que la memoria no pudo avanzar. Con $P_f = 0.45$, en cambio, una armonía ligeramente infactible pero con menor peso sobrevivió con frecuencia suficiente para servir de puente hacia una solución factible mejor.
+\subsection{¿Qué comportamiento muestran las gráficas de convergencia?}
 
-En la viga, por su parte, los dos valores útiles de $P_f$ produjeron resultados prácticamente iguales. El promedio con $P_f = 0.45$ fue de 1.7288 y con $P_f = 0.2$ de 1.7290, y la tabla \ref{tab:distribucion} muestra que la mediana y los cuartiles difirieron en menos de 0.002, una diferencia menor que la desviación estándar, por lo que no puede afirmarse que una opción sea superior a la otra. Ambos promedios quedaron a 0.23\,\% del óptimo conocido y la mejor corrida, de 1.7262, a 0.08\,\%. La diferencia restante puede atribuirse al ancho de banda final, que en la altura de la barra equivale a cerca de 0.01 in y limita la precisión con la que el algoritmo se aproxima a la frontera. Lo que sí resultó concluyente en ambos problemas fue que $P_f = 0.8$ fue el peor valor, ya que nunca produjo soluciones factibles, lo cual concuerda con la recomendación de Runarsson y Yao de usar $P_f < 0.5$. Asimismo, frente a la configuración inicial de la tabla \ref{tab:ajuste}, la desviación estándar de la viga bajó de 0.48 a 0.002, lo que confirma que el estancamiento de la primera versión se debió al ajuste de tono y no al manejo de restricciones.
+Con $P_f = 0.2$ y $P_f = 0.45$ las curvas de ambos problemas mostraron un descenso rápido durante las primeras 500 generaciones, seguido de mejoras escalonadas cada vez más pequeñas. Este patrón coincide con la reducción del ancho de banda, que hace los pasos del ajuste de tono cada vez más cortos.
 
-Por último, la distribución de soluciones factibles e infactibles en la corrida mediana dependió directamente de $P_f$. La tabla \ref{tab:factibilidad} resume los indicadores principales de cada corrida mediana, obtenidos de su historial.
+En la viga, las medianas llegaron a menos de 1\,\% de su valor final en las generaciones 13255 y 13126, por lo que el ancho de banda decreciente siguió aportando mejoras durante buena parte de la corrida. En el resorte, en cambio, la mediana con $P_f = 0.2$ se detuvo en 0.014074 desde la generación 2052 y ya no cambió de forma apreciable, mientras que la de $P_f = 0.45$ continuó descendiendo hasta la generación 5797.
+
+Con $P_f = 0.45$ aparecieron además marcas de infactibilidad dispersas a lo largo de toda la corrida, que coincidieron con caídas bruscas de la curva hasta 0.0029 en el resorte y 0.26 en la viga. Estas caídas corresponden a armonías infactibles que el ranking colocó temporalmente en la primera posición.
+
+Por el contrario, con $P_f = 0.8$ las curvas descendieron hasta 0.0025 en el resorte y 0.0079 en la viga, valores muy inferiores a los óptimos conocidos que corresponden a la solución con todas las variables en su límite inferior. Este resultado indica que la memoria convergió hacia el mínimo sin restricciones, en una zona completamente infactible.
+
+\subsection{¿Qué valor de \texorpdfstring{$P_f$}{Pf} fue mejor en cada problema?}
+
+En el resorte $P_f = 0.45$ fue claramente superior. Su promedio fue de 0.012721 con una desviación estándar del orden de $10^{-6}$, y su peor corrida, de 0.012725, superó a la mediana de $P_f = 0.2$, que fue de 0.014074.
+
+Al revisar las soluciones se encontró que todas las corridas con $P_f = 0.45$ terminaron en el mismo punto, cercano a $\mathbf{x} = (0.05, 0.3174, 14.03)$, con $g_1$ y $g_2$ activas y el diámetro del alambre en su límite inferior.
+
+Este punto es un óptimo local que queda 0.44\,\% por encima del óptimo reportado, el cual se ubica sobre la misma curva de restricciones activas pero con un alambre ligeramente más grueso y menos espiras. Las corridas con $P_f = 0.2$ también terminaron sobre esa curva, aunque en puntos con un alambre de 0.061 a 0.066 y entre 2.7 y 4.2 espiras, lejos de ambos óptimos.
+
+Desplazarse a lo largo de la curva exige modificar las tres variables de forma coordinada, y casi cualquier paso viola ligeramente $g_1$ o $g_2$. Con $P_f = 0.2$ esas armonías se compararon por violación en la mayoría de los casos, quedaron al final del orden y se eliminaron, por lo que la memoria no pudo avanzar.
+
+Con $P_f = 0.45$, en cambio, una armonía ligeramente infactible pero con menor peso sobrevivió con frecuencia suficiente para servir de puente hacia una solución factible mejor.
+
+En la viga, por su parte, los dos valores útiles de $P_f$ produjeron resultados prácticamente iguales. El promedio con $P_f = 0.45$ fue de 1.7288 y con $P_f = 0.2$ de 1.7290, y la tabla \ref{tab:distribucion} muestra que la mediana y los cuartiles difirieron en menos de 0.002.
+
+Esta diferencia es menor que la desviación estándar, por lo que no puede afirmarse que una opción sea superior. Ambos promedios quedaron a 0.23\,\% del óptimo y la mejor corrida a 0.08\,\%, diferencia atribuible al ancho de banda final, que en la altura de la barra equivale a cerca de 0.01 in.
+
+Lo que sí resultó concluyente en ambos problemas fue que $P_f = 0.8$ fue el peor valor, ya que nunca produjo soluciones factibles, lo cual concuerda con la recomendación de Runarsson y Yao. Asimismo, la desviación estándar de la viga bajó de 0.48 a 0.002 con el mismo ranking, lo que confirma que el estancamiento inicial se debió al ajuste de tono.
+
+\subsection{¿Cómo se distribuyen las soluciones factibles e infactibles en la corrida mediana?}
+
+La distribución de soluciones factibles e infactibles en la corrida mediana dependió directamente de $P_f$, como resume la tabla \ref{tab:factibilidad}.
 
 \begin{table}[htbp]
 \centering
@@ -15,19 +41,25 @@ Por último, la distribución de soluciones factibles e infactibles en la corrid
 \label{tab:factibilidad}
 \small
 \begin{tabular}{llcccc}
-\hline
+\toprule
  & & Generaciones con & Generación en que & Generaciones con & Factibles \\
 Problema & $P_f$ & la mejor factible & se llegó al 100\,\% & 100\,\% factibles & al final \\
-\hline
+\midrule
 Resorte & 0.2  & 19961 & 499 & 14276 & 100\,\% \\
 Resorte & 0.45 & 18371 & no ocurrió & 0 & 70\,\% \\
 Resorte & 0.8  & 0    & no ocurrió & 0 & 0\,\% \\
-\hline
+\midrule
 Viga & 0.2  & 19995 & 364 & 17100 & 100\,\% \\
 Viga & 0.45 & 19784 & 355 & 1263 & 75\,\% \\
 Viga & 0.8  & 0    & no ocurrió & 0 & 0\,\% \\
-\hline
+\bottomrule
 \end{tabular}
 \end{table}
 
-Con $P_f = 0.2$, la memoria de ambos problemas alcanzó el 100\,\% de factibles antes de la generación 500 y no bajó del 90\,\% después de la generación 1000. Con $P_f = 0.45$ el comportamiento fue distinto en cada problema. En la viga la memoria también llegó al 100\,\% de factibles en la generación 355, pero solo permaneció en ese nivel durante 1263 generaciones, y a partir de la generación 1000 osciló entre 55 y 100\,\%, con un promedio de 86\,\%. En el resorte nunca se alcanzó el 100\,\%, el máximo fue de 90\,\% y, a partir de la generación 1000, el promedio fue de 58\,\%. Estos valores concuerdan con el promedio de factibles finales de la tabla \ref{tab:resultados}. Esta presencia constante de armonías infactibles conservó diversidad alrededor de la frontera de la región factible, donde se encuentran los óptimos de ambos problemas, y explica la ventaja de este valor en el resorte. Finalmente, con $P_f = 0.8$ la memoria contuvo alguna armonía factible solo en 28 generaciones en el resorte y en 29 en la viga, porque el 80\,\% de las comparaciones entre una armonía factible y una infactible se decidió por el valor objetivo, de modo que las factibles, con un valor mayor, descendían al final del orden y eran eliminadas.
+Con $P_f = 0.2$, la memoria de ambos problemas alcanzó el 100\,\% de factibles antes de la generación 500 y no bajó del 90\,\% después de la generación 1000. Con $P_f = 0.45$, en cambio, el comportamiento fue distinto en cada problema.
+
+En la viga la memoria también llegó al 100\,\% de factibles en la generación 355, pero solo permaneció en ese nivel durante 1263 generaciones, y a partir de la generación 1000 osciló entre 55 y 100\,\%, con un promedio de 86\,\%.
+
+En el resorte nunca se alcanzó el 100\,\%, el máximo fue de 90\,\% y, a partir de la generación 1000, el promedio fue de 58\,\%. Esta presencia constante de armonías infactibles conservó diversidad alrededor de la frontera de la región factible, donde se encuentran los óptimos de ambos problemas, y explica la ventaja de este valor en el resorte.
+
+Finalmente, con $P_f = 0.8$ la memoria contuvo alguna armonía factible solo en 28 generaciones en el resorte y en 29 en la viga. Esto se debió a que el 80\,\% de las comparaciones entre una armonía factible y una infactible se decidió por el valor objetivo, de modo que las factibles, con un valor mayor, descendían al final del orden y eran eliminadas.

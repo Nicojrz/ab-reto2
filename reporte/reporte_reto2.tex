@@ -1,110 +1,75 @@
-\documentclass[letterpaper,12pt,oneside]{book}
-% Diseño de portada basado en la plantilla CECyT 9-IPN (Overleaf), con datos de ESCOM.
+% Artículo del reto 2 con la plantilla de artículo de la ACM (clase acmart, formato acmsmall).
+% El español es el idioma principal; el inglés se usa para el título, el resumen y las palabras clave traducidos.
+\PassOptionsToPackage{es-nodecimaldot,es-tabla}{babel}
+\documentclass[acmsmall,nonacm,screen,language=english,language=spanish]{acmart}
 
-\usepackage[top=1in, left=0.9in, right=1.25in, bottom=1in]{geometry}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
-\usepackage{graphicx}
 \usepackage{amsmath}
-% Parámetros de colocación de flotantes: permiten figuras grandes junto al texto
-% y alinean arriba las páginas que solo contienen flotantes.
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% Parámetros de colocación de flotantes para que figuras y tablas queden cerca del texto que las cita.
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.8}
 \renewcommand{\textfraction}{0.07}
 \renewcommand{\floatpagefraction}{0.8}
-\makeatletter
-\setlength{\@fptop}{0pt}
-\makeatother
 \graphicspath{{./figs/}{./}{../resultados/}}
-\usepackage{tikz}
-\usepackage{xcolor}
-\usepackage{hyperref}
-\urlstyle{same}
-\hypersetup{
-   colorlinks=true,
-   urlcolor=cyan,
-   linkcolor=black,
-   citecolor=black,
-   filecolor=magenta,
-   pdftitle={Reporte del reto 2: Búsqueda Armónica con manejo de restricciones por jerarquías estocásticas},
-   pdfpagemode=FullScreen,
-}
+
+% Etiquetas de los resúmenes y de las palabras clave en cada idioma, con el mismo formato que usa la plantilla.
+\makeatletter
+\newcommand{\etiquetaResumen}[1]{\@specialsection{#1}}
+% Une los nombres de los autores con «y», sin coma antes del último.
+\def\andify{\nxandlist{\unskip, }{\unskip{} y~}{\unskip{} y~}}
+\makeatother
+\addto\captionsspanish{\renewcommand\keywordsname{Palabras clave}}
+\addto\captionsenglish{\renewcommand\keywordsname{Keywords}}
+
+% Nombres y palabras reservadas del pseudocódigo en español.
+\floatname{algorithm}{Algoritmo}
+\algrenewcommand\algorithmicrequire{\textbf{Entrada}}
+\algrenewcommand\algorithmicensure{\textbf{Salida}}
+\algrenewcommand\algorithmicfor{\textbf{para}}
+\algrenewcommand\algorithmicdo{\textbf{hacer}}
+\algrenewcommand\algorithmicend{\textbf{fin}}
+\algrenewcommand\algorithmicif{\textbf{si}}
+\algrenewcommand\algorithmicthen{\textbf{entonces}}
+\algrenewcommand\algorithmicelse{\textbf{si no}}
+\algrenewcommand\algorithmicwhile{\textbf{mientras}}
+\algrenewcommand\algorithmicreturn{\textbf{regresar}}
+\algrenewcommand\algorithmicfunction{\textbf{función}}
+\algrenewtext{EndFor}{\textbf{fin para}}
+\algrenewtext{EndIf}{\textbf{fin si}}
+\algrenewtext{EndWhile}{\textbf{fin mientras}}
+\algrenewtext{EndFunction}{\textbf{fin función}}
 
 \begin{document}
 
-\begin{titlepage}
-    \centering
+\title{Búsqueda armónica con manejo de restricciones por jerarquías estocásticas en dos problemas de diseño mecánico}
+\translatedtitle{english}{Harmony Search with Stochastic Ranking Constraint Handling on Two Mechanical Design Problems}
 
-    % Barras verticales dobles a la izquierda del contenido (posición absoluta en la página)
-    \begin{tikzpicture}[remember picture, overlay]
-        \draw[line width=1.6pt] ([xshift=3.5cm,yshift=-8.2cm]current page.north west) -- ([xshift=3.5cm,yshift=-21.8cm]current page.north west);
-        \draw[line width=0.6pt] ([xshift=3.85cm,yshift=-8.2cm]current page.north west) -- ([xshift=3.85cm,yshift=-21.8cm]current page.north west);
-        % Logo de la escuela abajo a la izquierda, como en la plantilla
-        \node[anchor=south west, inner sep=0pt] at ([xshift=2.3cm,yshift=1.6cm]current page.south west) {\includegraphics[width=4.8cm]{logo_escom.png}};
-    \end{tikzpicture}
+% Los cuatro autores comparten la misma afiliación, que se indica una sola vez.
+\author{Jimena Abigail Camacho Aguilar}
+\author{José Angel Frem Cortés}
+\author{Axel Nicolás Juárez Barrios}
+\author{Bryan Adrian Martínez Pérez}
+\affiliation{%
+  \institution{Escuela Superior de Cómputo, Instituto Politécnico Nacional}
+  \city{Ciudad de México}
+  \country{México}}
 
-    % Encabezado: logo IPN y nombre de la institución con líneas horizontales
-    \begin{minipage}[c]{0.2\textwidth}
-        \centering
-        \includegraphics[width=2.6cm]{logo_ipn.png}
-    \end{minipage}
-    \hfill
-    \begin{minipage}[c]{0.74\textwidth}
-        \centering
-        {\large \textsc{Instituto Politécnico Nacional}}\\[0.6em]
-        \rule{\textwidth}{1.2pt}\\[0.15em]
-        \rule{\textwidth}{0.4pt}\\[0.7em]
-        {\normalsize \textsc{Escuela Superior de Cómputo}}\\[0.3em]
-    \end{minipage}
+\renewcommand{\shortauthors}{Camacho Aguilar et al.}
+% Se omite el bloque de direcciones de contacto al pie de la primera página.
+\authorsaddresses{}
 
-    \vspace{1.6cm}
+% Resúmenes en español e inglés y palabras clave en ambos idiomas.
+\input{secciones/resumen}
 
-    \noindent\hspace*{\fill}\begin{minipage}{0.74\textwidth}
-        \centering
+\maketitle
 
-        % Título del reporte
-        {\LARGE \textsc{Reporte del reto 2}}\\[0.6em]
-        \begin{minipage}{0.95\textwidth}
-            \centering
-            {\large Búsqueda Armónica con manejo de restricciones por jerarquías estocásticas}
-        \end{minipage}\\[1.8cm]
-
-        % Integrantes del equipo
-        \begin{minipage}{0.88\textwidth}
-            \textsc{Integrantes del equipo:}\\[0.3em]
-            \begin{itemize}
-                \item Camacho Aguilar Jimena Abigail
-                \item Frem Cortés José Angel
-                \item Juárez Barrios Axel Nicolás
-                \item Martínez Pérez Bryan Adrian
-            \end{itemize}
-        \end{minipage}
-
-        \vspace{1.2cm}
-
-        % Datos de asignatura, profesora, grupo y ciclo
-        {\normalsize \textsc{Asignatura:} Algoritmos Bioinspirados}\\[0.5em]
-        {\normalsize \textsc{Profesora:} Pescador Rojas Miriam}\\[0.5em]
-        {\normalsize \textsc{Grupo:} 5BM2 \quad|\quad \textsc{Ciclo escolar:} 2027--1}\\[0.5em]
-
-        \vspace{1.2cm}
-
-        % Fecha de entrega
-        {\normalsize Fecha de entrega: 15 de diciembre de 2026}
-    \end{minipage}
-
-\end{titlepage}
-
-% Índice general
-\frontmatter
-\tableofcontents
-
-% Cuerpo del reporte: cada parte vive en su propio archivo dentro de secciones/
-\mainmatter
 \input{secciones/introduccion}
+\input{secciones/trabajosRelacionados}
 \input{secciones/desarrollo}
 \input{secciones/conclusiones}
+\input{secciones/trabajoFuturo}
 \input{secciones/referencias}
 
 \end{document}
