@@ -1,10 +1,10 @@
 \section{Trabajo a futuro}
 \label{sec:trabajoFuturo}
 
-En cuanto al diseño algorítmico, se propone normalizar cada restricción antes de calcular la violación total, para que todas tengan un peso comparable. De igual forma, convendría ajustar también PAR de forma dinámica, como en la propuesta completa de Mahdavi y colaboradores \cite{mahdavi2007}.
+En cuanto al diseño algorítmico, se propone normalizar cada restricción antes de calcular la violación total, para que todas tengan un peso parecido, y también convendría ajustar PAR durante la corrida, como en la propuesta completa de Mahdavi y colaboradores \cite{mahdavi2007}.
 
-Para escapar de óptimos locales sobre la frontera, como el observado en el resorte, se propone reiniciar parte de la memoria cuando deje de mejorar, perturbar varias variables de forma coordinada o probar el ajuste guiado por la mejor armonía de Omran y Mahdavi \cite{omran2008}.
+Para salir de óptimos locales sobre la frontera, como el que se vio en el resorte, se propone reiniciar parte de la memoria cuando deje de mejorar, mover varias variables a la vez o probar el ajuste guiado por la mejor armonía de Omran y Mahdavi \cite{omran2008}.
 
-En cuanto al manejo de restricciones, sería útil explorar valores intermedios de $P_f$ entre 0.2 y 0.5, así como un $P_f$ que disminuya durante la corrida. Un valor alto al inicio favorecería la exploración de zonas infactibles y uno bajo al final aseguraría que la memoria termine con soluciones factibles.
+Sobre el manejo de restricciones, sería útil probar valores intermedios de $P_f$ entre 0.2 y 0.5, así como un $P_f$ que baje durante la corrida, ya que un valor alto al inicio ayudaría a explorar zonas infactibles y uno bajo al final aseguraría que la memoria termine con soluciones factibles.
 
-Finalmente, convendría aplicar la prueba de suma de rangos de Wilcoxon para confirmar si las diferencias son significativas, y comparar el ranking estocástico con las reglas de factibilidad de Deb \cite{deb2000} o una penalización adaptativa \cite{coello2000} con el mismo número de evaluaciones.
+Por último, convendría aplicar la prueba de suma de rangos de Wilcoxon para confirmar si las diferencias son significativas, y comparar el ranking estocástico con las reglas de factibilidad de Deb \cite{deb2000} o con una penalización adaptativa \cite{coello2000}, usando el mismo número de evaluaciones.

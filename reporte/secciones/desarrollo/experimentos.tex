@@ -1,15 +1,16 @@
+\clearpage
 \section{Pruebas y resultados}
 \label{sec:experimentos}
 
-El algoritmo se implementó en Python 3.11 sin bibliotecas externas, salvo matplotlib para las gráficas. Las pruebas consistieron en ajustar primero los parámetros de la búsqueda armónica y, con la configuración final, ejecutar los tres valores de $P_f$ solicitados en ambos problemas.
+Para las pruebas, el algoritmo se programó en Python 3.11 sin bibliotecas externas, salvo matplotlib para las gráficas, y primero se ajustaron los parámetros de la búsqueda armónica y después, con la configuración final, se corrieron los tres valores de $P_f$ pedidos en ambos problemas.
 
 \subsection{Ajuste de los parámetros}
 
-En una primera versión se usaron valores habituales en la literatura, con HMCR de 0.9, PAR de 0.3, un ancho de banda fijo del 1\,\% del rango y 5000 generaciones. Con esa configuración el resorte quedó en promedio cerca de 28\,\% por encima de 0.012665 y la viga más de 50\,\% por encima de 1.7249, con desviaciones estándar de hasta 0.48 en la viga.
+En una primera versión se usaron valores comunes en la literatura, con HMCR de 0.9, PAR de 0.3, un ancho de banda fijo del 1\,\% del rango y 5000 generaciones, y con esa configuración el resorte quedó en promedio cerca de 28\,\% por encima de 0.012665 y la viga más de 50\,\% por encima de 1.7249, con desviaciones estándar de hasta 0.48 en la viga.
 
-Al revisar las soluciones finales se observó que la memoria se concentraba en zonas de la frontera factible con varias restricciones activas. En la viga, por ejemplo, las corridas terminaban con $g_1$, $g_2$ y $g_3$ casi en cero, de modo que mejorar el costo exigía mover varias variables a la vez, mientras que el ajuste de tono modificaba pocas variables y en pasos pequeños.
+Al revisar las soluciones finales se vio que la memoria se juntaba en zonas de la frontera factible con varias restricciones activas, y en la viga, por ejemplo, las corridas terminaban con $g_1$, $g_2$ y $g_3$ casi en cero, de modo que mejorar el costo pedía mover varias variables a la vez, mientras que el ajuste de tono cambiaba pocas variables y en pasos pequeños.
 
-A partir de este diagnóstico los parámetros se ajustaron en etapas, y cada etapa se evaluó con las mismas 30 semillas. La tabla \ref{tab:ajuste} resume el efecto de cada cambio sobre el promedio de la mejor solución factible. Aumentar las generaciones a 20000 mejoró poco, lo que indicó que el problema no era la falta de evaluaciones sino el estancamiento.
+Por eso los parámetros se ajustaron por etapas, cada una probada con las mismas 30 semillas, y la tabla \ref{tab:ajuste} resume el efecto de cada cambio sobre el promedio de la mejor solución factible, donde se ve que subir las generaciones a 20000 mejoró poco, lo que indicó que el problema no era la falta de evaluaciones sino el estancamiento.
 
 \begin{table}[htbp]
 \centering
@@ -30,11 +31,11 @@ Ancho de banda decreciente & 0.013980 & 0.012721 & 1.7290 & 1.7288 \\
 \end{tabular}
 \end{table}
 
-En cambio, reducir HMCR a 0.8 y elevar PAR a 0.85 produjo la mejora más grande en la viga, porque el ajuste de tono pasó a aplicarse en la mayoría de las variables de cada armonía nueva y la selección aleatoria aportó más diversidad.
+Bajar HMCR a 0.8 y subir PAR a 0.85, en cambio, dio la mayor mejora en la viga, porque el ajuste de tono pasó a aplicarse en la mayoría de las variables de cada armonía nueva y la selección al azar aportó más diversidad.
 
-Ampliar el ancho de banda fijo al 5\,\% permitió además salir de los puntos de estancamiento, aunque limitó el refinamiento final. Finalmente, el ancho de banda decreciente de la ecuación \eqref{eq:anchoBanda} combinó ambas ventajas y obtuvo el mejor promedio en las cuatro combinaciones.
+Ampliar el ancho de banda fijo al 5\,\% permitió además salir de los puntos de estancamiento, aunque limitó el ajuste fino del final, y por último el ancho de banda decreciente de la ecuación \eqref{eq:anchoBanda} juntó ambas ventajas y logró el mejor promedio en las cuatro combinaciones.
 
-Los parámetros finales se presentan en la tabla \ref{tab:parametros}. Se conservó una memoria pequeña para que el ranking, cuyo costo crece con el cuadrado del tamaño de la memoria, no encareciera cada generación. Los valores de $P_f$ fueron los solicitados para el reto.
+Tras estos ajustes se fijaron los parámetros de la tabla \ref{tab:parametros}, donde se mantuvo una memoria pequeña para que el ranking, cuyo costo crece con el cuadrado del tamaño de la memoria, no hiciera más cara cada generación, y los valores de $P_f$ fueron los pedidos en el reto.
 
 \begin{table}[htbp]
 \centering
@@ -58,13 +59,13 @@ Probabilidad del ranking ($P_f$) & 0.2, 0.45 y 0.8 \\
 
 \subsection{Protocolo experimental}
 
-Para cada problema y cada valor de $P_f$ se realizaron 30 corridas independientes, con semillas del 1 al 30, lo que permitió reproducir cada corrida de forma exacta. En cada combinación se calcularon el promedio y la desviación estándar de la mejor solución factible final, las corridas sin factibles y el promedio de armonías factibles en la última generación.
+Para cada problema y cada valor de $P_f$ se hicieron 30 corridas independientes, con semillas del 1 al 30, lo que permite repetir cada corrida de forma exacta, y en cada combinación se calcularon el promedio y la desviación estándar de la mejor solución factible final, las corridas sin factibles y el promedio de armonías factibles en la última generación.
 
-Además, se identificó la corrida mediana, que se obtuvo al ordenar las 30 corridas por el valor de su mejor solución factible, contando como infinito a las que no tuvieron ninguna, y tomar la que ocupa la posición 16. Esta corrida se usó para las gráficas porque representa un comportamiento típico, a diferencia de la mejor o la peor corrida.
+Además, se eligió la corrida mediana, que se obtuvo al ordenar las 30 corridas por el valor de su mejor solución factible, contando como infinito a las que no tuvieron ninguna, y tomar la que ocupa la posición 16, y esta corrida se usó para las gráficas porque muestra un comportamiento típico, a diferencia de la mejor o la peor.
 
 \subsection{Resultados}
 
-La tabla \ref{tab:resultados} concentra los resultados con la configuración final. Con $P_f = 0.8$ ninguna de las 30 corridas terminó con soluciones factibles en ninguno de los dos problemas, por lo que no fue posible calcular sus estadísticas de valor objetivo.
+Con la configuración final se obtuvieron los resultados de la tabla \ref{tab:resultados}, en la que se ve que con $P_f = 0.8$ ninguna de las 30 corridas terminó con soluciones factibles en ninguno de los dos problemas, por lo que no se pudieron calcular sus estadísticas de valor objetivo.
 
 \begin{table}[htbp]
 \centering
@@ -86,7 +87,7 @@ Viga & 0.8  & \multicolumn{2}{c}{sin soluciones factibles} & 30 & 0.00 \\
 \end{tabular}
 \end{table}
 
-Como el promedio y la desviación estándar no describen por completo la forma en que se reparten los resultados, la tabla \ref{tab:distribucion} agrega la mejor y la peor corrida, la mediana y los cuartiles, que corresponden a las posiciones 8 y 23 de las corridas ordenadas. En ella se omitieron las combinaciones con $P_f = 0.8$.
+Como el promedio y la desviación estándar no muestran por completo cómo se reparten los resultados, la tabla \ref{tab:distribucion} agrega la mejor y la peor corrida, la mediana y los cuartiles, que son las posiciones 8 y 23 de las corridas ordenadas, y en ella se dejaron fuera las combinaciones con $P_f = 0.8$.
 
 \begin{table}[htbp]
 \centering
@@ -106,9 +107,9 @@ Viga & 0.45 & 1.7262 & 1.7273 & 1.7287 & 1.7292 & 1.7366 \\
 \end{tabular}
 \end{table}
 
-Por último, las figuras \ref{fig:resorte} y \ref{fig:viga} muestran la convergencia de las corridas medianas de cada problema. Estas correspondieron a las semillas 14, 12 y 16 en el resorte y 23, 19 y 16 en la viga, para $P_f$ igual a 0.2, 0.45 y 0.8, respectivamente.
+Por último, las figuras \ref{fig:resorte} y \ref{fig:viga} muestran la convergencia de las corridas medianas de cada problema, que fueron las de las semillas 14, 12 y 16 en el resorte y 23, 19 y 16 en la viga, para $P_f$ igual a 0.2, 0.45 y 0.8.
 
-Cada punto representa el valor objetivo de la primera armonía del orden en cada generación, y las marcas en forma de X señalan las generaciones en las que fue infactible. El eje vertical es logarítmico, ya que el valor objetivo cambió varios órdenes de magnitud, y el último panel reúne las tres curvas en la misma escala.
+Cada punto es el valor objetivo de la primera armonía del orden en cada generación y las marcas en forma de X señalan las generaciones en las que fue infactible, mientras que el eje vertical es logarítmico, ya que el valor objetivo cambió varios órdenes de magnitud, y el último panel reúne las tres curvas en la misma escala.
 
 \begin{figure}[htbp]
 \centering

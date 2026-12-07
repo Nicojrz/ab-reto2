@@ -1,39 +1,39 @@
 \section{Discusión de resultados}
 \label{sec:analisis}
 
-La discusión se organizó alrededor de las tres preguntas planteadas en el reto.
+Para la discusión se siguieron las tres preguntas planteadas en el reto.
 
 \subsection{¿Qué comportamiento muestran las gráficas de convergencia?}
 
-Con $P_f = 0.2$ y $P_f = 0.45$ las curvas de ambos problemas mostraron un descenso rápido durante las primeras 500 generaciones, seguido de mejoras escalonadas cada vez más pequeñas. Este patrón coincide con la reducción del ancho de banda, que hace los pasos del ajuste de tono cada vez más cortos.
+Con $P_f = 0.2$ y $P_f = 0.45$ las curvas de ambos problemas bajaron rápido durante las primeras 500 generaciones y después mostraron mejoras en escalones cada vez más pequeñas, un patrón que coincide con la reducción del ancho de banda, que hace cada vez más cortos los pasos del ajuste de tono.
 
-En la viga, las medianas llegaron a menos de 1\,\% de su valor final en las generaciones 13255 y 13126, por lo que el ancho de banda decreciente siguió aportando mejoras durante buena parte de la corrida. En el resorte, en cambio, la mediana con $P_f = 0.2$ se detuvo en 0.014074 desde la generación 2052 y ya no cambió de forma apreciable, mientras que la de $P_f = 0.45$ continuó descendiendo hasta la generación 5797.
+Hacia el final, las medianas de la viga llegaron a menos de 1\,\% de su valor final en las generaciones 13255 y 13126, por lo que el ancho de banda decreciente siguió dando mejoras durante buena parte de la corrida, mientras que en el resorte la mediana con $P_f = 0.2$ se detuvo en 0.014074 desde la generación 2052 y la de $P_f = 0.45$ siguió bajando hasta la generación 5797.
 
-Con $P_f = 0.45$ aparecieron además marcas de infactibilidad dispersas a lo largo de toda la corrida, que coincidieron con caídas bruscas de la curva hasta 0.0029 en el resorte y 0.26 en la viga. Estas caídas corresponden a armonías infactibles que el ranking colocó temporalmente en la primera posición.
+Con $P_f = 0.45$ aparecieron además marcas de infactibilidad repartidas en toda la corrida, que coincidieron con caídas bruscas de la curva hasta 0.0029 en el resorte y 0.26 en la viga, y que corresponden a armonías infactibles que el ranking puso por un tiempo en la primera posición.
 
-Por el contrario, con $P_f = 0.8$ las curvas descendieron hasta 0.0025 en el resorte y 0.0079 en la viga, valores muy inferiores a los óptimos conocidos que corresponden a la solución con todas las variables en su límite inferior. Este resultado indica que la memoria convergió hacia el mínimo sin restricciones, en una zona completamente infactible.
+En cambio, con $P_f = 0.8$ las curvas bajaron hasta 0.0025 en el resorte y 0.0079 en la viga, valores muy por debajo de los óptimos conocidos que corresponden a la solución con todas las variables en su límite inferior, lo que indica que la memoria llegó al mínimo sin restricciones, en una zona del todo infactible.
 
 \subsection{¿Qué valor de \texorpdfstring{$P_f$}{Pf} fue mejor en cada problema?}
 
-En el resorte $P_f = 0.45$ fue claramente superior. Su promedio fue de 0.012721 con una desviación estándar del orden de $10^{-6}$, y su peor corrida, de 0.012725, superó a la mediana de $P_f = 0.2$, que fue de 0.014074.
+Claramente, $P_f = 0.45$ fue mejor en el resorte, ya que su promedio fue de 0.012721 con una desviación estándar del orden de $10^{-6}$, y su peor corrida, de 0.012725, superó a la mediana de $P_f = 0.2$, que fue de 0.014074.
 
-Al revisar las soluciones se encontró que todas las corridas con $P_f = 0.45$ terminaron en el mismo punto, cercano a $\mathbf{x} = (0.05, 0.3174, 14.03)$, con $g_1$ y $g_2$ activas y el diámetro del alambre en su límite inferior.
+Al revisar las soluciones se vio que todas las corridas con $P_f = 0.45$ terminaron en el mismo punto, cercano a $\mathbf{x} = (0.05, 0.3174, 14.03)$, con $g_1$ y $g_2$ activas y el diámetro del alambre en su límite inferior.
 
-Este punto es un óptimo local que queda 0.44\,\% por encima del óptimo reportado, el cual se ubica sobre la misma curva de restricciones activas pero con un alambre ligeramente más grueso y menos espiras. Las corridas con $P_f = 0.2$ también terminaron sobre esa curva, aunque en puntos con un alambre de 0.061 a 0.066 y entre 2.7 y 4.2 espiras, lejos de ambos óptimos.
+Este punto es un óptimo local que queda 0.44\,\% por encima del óptimo reportado, el cual está sobre la misma curva de restricciones activas pero con un alambre un poco más grueso y menos espiras, y las corridas con $P_f = 0.2$ también terminaron sobre esa curva, aunque en puntos con un alambre de 0.061 a 0.066 y entre 2.7 y 4.2 espiras, lejos de ambos óptimos.
 
-Desplazarse a lo largo de la curva exige modificar las tres variables de forma coordinada, y casi cualquier paso viola ligeramente $g_1$ o $g_2$. Con $P_f = 0.2$ esas armonías se compararon por violación en la mayoría de los casos, quedaron al final del orden y se eliminaron, por lo que la memoria no pudo avanzar.
+Moverse a lo largo de la curva pide cambiar las tres variables a la vez y casi cualquier paso viola un poco $g_1$ o $g_2$, así que con $P_f = 0.2$ esas armonías se compararon casi siempre por violación, quedaron al final del orden y se eliminaron, por lo que la memoria no pudo avanzar.
 
-Con $P_f = 0.45$, en cambio, una armonía ligeramente infactible pero con menor peso sobrevivió con frecuencia suficiente para servir de puente hacia una solución factible mejor.
+Con $P_f = 0.45$, en cambio, una armonía un poco infactible pero con menor peso sobrevivió con la frecuencia suficiente para servir de puente hacia una solución factible mejor.
 
-En la viga, por su parte, los dos valores útiles de $P_f$ produjeron resultados prácticamente iguales. El promedio con $P_f = 0.45$ fue de 1.7288 y con $P_f = 0.2$ de 1.7290, y la tabla \ref{tab:distribucion} muestra que la mediana y los cuartiles difirieron en menos de 0.002.
+Distinto fue el caso de la viga, donde los dos valores útiles de $P_f$ dieron resultados casi iguales, con un promedio de 1.7288 para $P_f = 0.45$ y de 1.7290 para $P_f = 0.2$, y la tabla \ref{tab:distribucion} muestra que la mediana y los cuartiles difirieron en menos de 0.002.
 
-Esta diferencia es menor que la desviación estándar, por lo que no puede afirmarse que una opción sea superior. Ambos promedios quedaron a 0.23\,\% del óptimo y la mejor corrida a 0.08\,\%, diferencia atribuible al ancho de banda final, que en la altura de la barra equivale a cerca de 0.01 in.
+Esta diferencia es menor que la desviación estándar, por lo que no se puede decir que una opción sea mejor, y ambos promedios quedaron a 0.23\,\% del óptimo y la mejor corrida a 0.08\,\%, una diferencia que se debe al ancho de banda final, que en la altura de la barra equivale a cerca de 0.01 in.
 
-Lo que sí resultó concluyente en ambos problemas fue que $P_f = 0.8$ fue el peor valor, ya que nunca produjo soluciones factibles, lo cual concuerda con la recomendación de Runarsson y Yao. Asimismo, la desviación estándar de la viga bajó de 0.48 a 0.002 con el mismo ranking, lo que confirma que el estancamiento inicial se debió al ajuste de tono.
+Lo que sí quedó claro en ambos problemas es que $P_f = 0.8$ fue el peor valor, ya que nunca dio soluciones factibles, lo que coincide con la recomendación de Runarsson y Yao, y además la desviación estándar de la viga bajó de 0.48 a 0.002 con el mismo ranking, lo que confirma que el estancamiento inicial se debió al ajuste de tono.
 
 \subsection{¿Cómo se distribuyen las soluciones factibles e infactibles en la corrida mediana?}
 
-La distribución de soluciones factibles e infactibles en la corrida mediana dependió directamente de $P_f$, como resume la tabla \ref{tab:factibilidad}.
+Como resume la tabla \ref{tab:factibilidad}, la distribución de soluciones factibles e infactibles en la corrida mediana dependió directamente de $P_f$.
 
 \begin{table}[htbp]
 \centering
@@ -56,10 +56,10 @@ Viga & 0.8  & 0    & no ocurrió & 0 & 0\,\% \\
 \end{tabular}
 \end{table}
 
-Con $P_f = 0.2$, la memoria de ambos problemas alcanzó el 100\,\% de factibles antes de la generación 500 y no bajó del 90\,\% después de la generación 1000. Con $P_f = 0.45$, en cambio, el comportamiento fue distinto en cada problema.
+Con $P_f = 0.2$, la memoria de ambos problemas llegó al 100\,\% de factibles antes de la generación 500 y no bajó del 90\,\% después de la generación 1000, mientras que con $P_f = 0.45$ el comportamiento fue distinto en cada problema.
 
-En la viga la memoria también llegó al 100\,\% de factibles en la generación 355, pero solo permaneció en ese nivel durante 1263 generaciones, y a partir de la generación 1000 osciló entre 55 y 100\,\%, con un promedio de 86\,\%.
+También en la viga la memoria llegó al 100\,\% de factibles en la generación 355, pero solo se quedó en ese nivel durante 1263 generaciones, y desde la generación 1000 varió entre 55 y 100\,\%, con un promedio de 86\,\%.
 
-En el resorte nunca se alcanzó el 100\,\%, el máximo fue de 90\,\% y, a partir de la generación 1000, el promedio fue de 58\,\%. Esta presencia constante de armonías infactibles conservó diversidad alrededor de la frontera de la región factible, donde se encuentran los óptimos de ambos problemas, y explica la ventaja de este valor en el resorte.
+Nunca se llegó al 100\,\% en el resorte, ya que el máximo fue de 90\,\% y desde la generación 1000 el promedio fue de 58\,\%, y esta presencia constante de armonías infactibles mantuvo la diversidad cerca de la frontera factible, donde están los óptimos de ambos problemas, lo que explica la ventaja de este valor en el resorte.
 
-Finalmente, con $P_f = 0.8$ la memoria contuvo alguna armonía factible solo en 28 generaciones en el resorte y en 29 en la viga. Esto se debió a que el 80\,\% de las comparaciones entre una armonía factible y una infactible se decidió por el valor objetivo, de modo que las factibles, con un valor mayor, descendían al final del orden y eran eliminadas.
+Por último, con $P_f = 0.8$ la memoria tuvo alguna armonía factible solo en 28 generaciones en el resorte y en 29 en la viga, porque el 80\,\% de las comparaciones entre una armonía factible y una infactible se decidió por el valor objetivo, así que las factibles, con un valor mayor, bajaban al final del orden y se eliminaban.

@@ -1,12 +1,12 @@
 \section{Conclusiones}
 \label{sec:conclusiones}
 
-En este trabajo se aplicó la búsqueda armónica con ranking estocástico al resorte y a la viga soldada con tres valores de $P_f$ y 30 corridas independientes por combinación.
+Tras probar la búsqueda armónica con ranking estocástico en el resorte y la viga con tres valores de $P_f$, los resultados mostraron que $P_f$ definió la factibilidad más que cualquier otro factor.
 
-Los resultados mostraron que $P_f$ determinó la factibilidad de las soluciones más que cualquier otro factor. Con $P_f = 0.2$ y $P_f = 0.45$ todas las corridas terminaron con soluciones factibles, mientras que con $P_f = 0.8$ ninguna lo hizo y la memoria convergió al mínimo de la función objetivo sin restricciones.
+Con $P_f = 0.2$ y $P_f = 0.45$ todas las corridas terminaron con soluciones factibles, mientras que con $P_f = 0.8$ ninguna lo hizo y la memoria llegó al mínimo de la función objetivo sin restricciones.
 
-Entre los dos valores útiles, $P_f = 0.45$ fue claramente mejor en el resorte y ambos fueron equivalentes en la viga. La ventaja de $P_f = 0.45$ se explicó por la fracción de armonías infactibles que mantuvo en la memoria, la cual conservó diversidad cerca de la frontera y permitió avanzar a lo largo de las restricciones activas.
+Entre los dos valores útiles, $P_f = 0.45$ fue claramente mejor en el resorte y ambos fueron iguales en la viga, pues mantuvo armonías infactibles en la memoria, lo que conservó diversidad cerca de la frontera.
 
-Por otra parte, la calidad de las soluciones dependió en gran medida de los parámetros de la búsqueda armónica. Con un ajuste de tono frecuente y un ancho de banda decreciente, la distancia promedio al óptimo con $P_f = 0.45$ pasó de cerca de 30\,\% a 0.44\,\% en el resorte y de más de 50\,\% a 0.23\,\% en la viga.
+Por otra parte, la calidad de las soluciones dependió mucho de los parámetros de la búsqueda armónica, ya que con un ajuste de tono frecuente y un ancho de banda decreciente la distancia promedio al óptimo con $P_f = 0.45$ pasó de cerca de 30\,\% a 0.44\,\% en el resorte y de más de 50\,\% a 0.23\,\% en la viga.
 
-Entre los aspectos a mejorar destacó que el resorte con $P_f = 0.45$ convergió siempre a un óptimo local en el límite inferior del diámetro del alambre, y que con $P_f = 0.2$ la memoria quedó atrapada en puntos de la frontera factible. Además, la violación total suma restricciones con unidades distintas, de modo que en la viga los esfuerzos en psi dominan sobre las geométricas.
+Entre los aspectos a mejorar, el resorte con $P_f = 0.45$ llegó siempre a un óptimo local en el límite del alambre, con $P_f = 0.2$ la memoria quedó atrapada en la frontera factible, y la violación total suma restricciones con unidades distintas, así que en la viga los esfuerzos en psi pesan más.
